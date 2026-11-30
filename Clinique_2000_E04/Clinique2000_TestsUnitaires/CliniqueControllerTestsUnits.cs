@@ -261,16 +261,17 @@ namespace Clinique2000_TestsUnitaires
         public async Task IndexPourPatients_ReturnsUneVueVideSansCliniques()
         {
             // Arrange 
-            var emptyCliniqueList = new List<Clinique>();
             _servicesMock.Setup(s => s.patient.UserAuthEstPatientAsync()).ReturnsAsync(true);
-            _servicesMock.Setup(s => s.clinique.ObtenirToutAsync()).ReturnsAsync((List<Clinique>)null);
+            _servicesMock.Setup(s => s.clinique.ObtenirLes5CliniquesLesPlusProches())
+                .ReturnsAsync(Array.Empty<CliniqueProximiteVM>());
+            _cliniqueControllerMock.TempData = Mock.Of<ITempDataDictionary>();
 
             // Act 
             var result = await _cliniqueControllerMock.IndexCliniquesAProximite();
 
             // Assert 
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Null(viewResult.Model);
+            Assert.Empty(Assert.IsAssignableFrom<IReadOnlyList<CliniqueProximiteVM>>(viewResult.Model));
         }
 
         /// <summary>
@@ -286,17 +287,19 @@ namespace Clinique2000_TestsUnitaires
             tempDataMock.SetupGet(t => t[It.IsAny<string>()]).Returns("Valeur de Mock");
             _cliniqueControllerMock.TempData = tempDataMock.Object;
 
-            var mockCliniqueList = new List<CliniqueDistanceVM>
+            var mockCliniqueList = new List<CliniqueProximiteVM>
             {
-                new CliniqueDistanceVM
+                new CliniqueProximiteVM
                 {
-                    Clinique = new Clinique { CliniqueID = 1, NomClinique = "Clinic1", EstActive = true },
-                    Distance = 10.0 // Example distance
+                    CliniqueID = 1,
+                    Nom = "Clinic1",
+                    DistanceKm = 10.0
                 },
-                new CliniqueDistanceVM
+                new CliniqueProximiteVM
                 {
-                    Clinique = new Clinique { CliniqueID = 2, NomClinique = "Clinic2", EstActive = true },
-                    Distance = 20.0 // Example distance
+                    CliniqueID = 2,
+                    Nom = "Clinic2",
+                    DistanceKm = 20.0
                 }
       
             };
@@ -310,11 +313,11 @@ namespace Clinique2000_TestsUnitaires
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            var model = Assert.IsAssignableFrom<IEnumerable<CliniqueDistanceVM>>(viewResult.Model);
+            var model = Assert.IsAssignableFrom<IReadOnlyList<CliniqueProximiteVM>>(viewResult.Model);
 
             Assert.Equal("IndexCliniquesAProximite", viewResult.ViewName);
             Assert.NotNull(model);
-            Assert.Equal(mockCliniqueList.Count, model.Count());
+            Assert.Equal(mockCliniqueList.Count, model.Count);
         }
 
 

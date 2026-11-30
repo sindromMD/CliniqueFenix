@@ -4,6 +4,7 @@ using Clinique2000_DataAccess.Data;
 using Clinique2000_Services.IServices;
 using Clinique2000_Utility.Constants;
 using Clinique2000_Utility.Enum;
+using Clinique2000_Utility;
 using Google;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -23,19 +24,22 @@ namespace Clinique2000_Services.Services
         private readonly CliniqueDbContext _context;
         private readonly IAdresseService _adresseService;
         private readonly IConsultationService _consultationService;
+        private readonly IClock _clock;
 
 
 
         public CliniqueService(
             CliniqueDbContext dbContext,
             IAdresseService adresseService,
-            IConsultationService consultationService
+            IConsultationService consultationService,
+            IClock? clock = null
 
             ) : base(dbContext)
         {
             _context = dbContext;
             _adresseService = adresseService;
             _consultationService = consultationService;
+            _clock = clock ?? new SystemClock();
 
         }
 
@@ -280,54 +284,130 @@ namespace Clinique2000_Services.Services
         /// Obtient les listes d'attentes (la vue pour les employes)
         /// </summary>
         /// <returns> Les listes d'attentes sont ouvert pour un clinique a choisi</returns>
-        public async Task<IEnumerable<CliniqueDistanceVM>> ObtenirLes5CliniquesLesPlusProches()
+        public async Task<IReadOnlyList<CliniqueProximiteVM>> ObtenirLes5CliniquesLesPlusProches()
         {
             var patientID = await _consultationService.ObtenirIdPatientAsync();
             var patient = await _context.Patients.FirstOrDefaultAsync(x => x.PatientId == patientID);
-            var patientLocation = await _adresseService.GetLocationByPostalCodeAsync(patient.CodePostal);
-
-            List<CliniqueDistanceVM> cliniquesAvecDistance = new List<CliniqueDistanceVM>();
-
-            foreach (var clinique in _context.Cliniques)
+            if (patient?.CodePostal == null)
             {
-                bool aListeAttenteOuverteAvecConsultations = _context.ListeAttentes
-                    .Any(la => la.CliniqueID == clinique.CliniqueID &&
-                               la.ReservationsActivees &&
-                               la.IsOuverte &&
-                               la.PlagesHoraires.Any(ph => ph.Consultations.Any(c => c.StatutConsultation == StatutConsultation.DisponiblePourReservation)));
-
-                if (aListeAttenteOuverteAvecConsultations)
-                {
-                    var adresseClinique = await _adresseService.GetLocationByPostalCodeAsync(clinique.Adresse.CodePostal);
-                    double distance = await _adresseService.CalculerDistanceEntre2CodesPostaux(patientLocation.PostalCode, adresseClinique.PostalCode);
-
-                    var prochainePlageHoraire = _context.PlagesHoraires
-                        .Include(ph => ph.Consultations)
-                        .Where(ph => ph.ListeAttente.CliniqueID == clinique.CliniqueID &&
-                                     ph.ListeAttente.ReservationsActivees &&
-                                     ph.ListeAttente.IsOuverte &&
-                                     ph.Consultations.Any(c => c.StatutConsultation == StatutConsultation.DisponiblePourReservation))
-                        .OrderBy(ph => ph.HeureDebut)
-                        .FirstOrDefault();
-
-                    cliniquesAvecDistance.Add(new CliniqueDistanceVM
-                    {
-                        Clinique = clinique,
-                        Distance = distance,
-                        HeureProchaineConsultation = prochainePlageHoraire?.HeureDebut,
-                        CliniqueLatitude = adresseClinique.Latitude.ToString(CultureInfo.InvariantCulture),
-                        CliniqueLongitude = adresseClinique.Longitude.ToString(CultureInfo.InvariantCulture),
-                        PatientLatitude = patientLocation.Latitude.ToString(CultureInfo.InvariantCulture),
-                        PatientLongitude = patientLocation.Longitude.ToString(CultureInfo.InvariantCulture)
-                    });
-                }
+                return Array.Empty<CliniqueProximiteVM>();
             }
 
-            return cliniquesAvecDistance
-                    .OrderBy(cd => cd.Distance)
-                    .Where(x => x.Clinique.EstActive)
-                    .Take(5)
-                    .ToList();
+            return await ObtenirCliniquesProchesParCodePostalAsync(patient.CodePostal, 5);
+        }
+
+        public async Task<IReadOnlyList<CliniqueProximiteVM>> ObtenirCliniquesProchesParCodePostalAsync(
+            string codePostal,
+            int max)
+        {
+            if (max <= 0)
+            {
+                return Array.Empty<CliniqueProximiteVM>();
+            }
+
+            var patientLocation = await _adresseService.GetLocationByPostalCodeAsync(codePostal);
+            if (patientLocation == null)
+            {
+                throw new ValidationException("Code postal introuvable (Québec seulement)");
+            }
+
+            var maintenantUtc = _clock.UtcNow;
+            var debutPeriode = maintenantUtc.Date.AddDays(-1);
+            var finPeriode = maintenantUtc.Date.AddDays(2);
+            var listes = await (
+                from clinique in _context.Cliniques.AsNoTracking()
+                join adresse in _context.Adresses.AsNoTracking()
+                    on clinique.AdresseID equals adresse.AdresseID
+                join geolocalisation in _context.AdressesQuebec.AsNoTracking()
+                    on adresse.CodePostal.Trim().Replace(" ", "").ToUpper()
+                    equals geolocalisation.PostalCode.Replace(" ", "")
+                from liste in _context.ListeAttentes.AsNoTracking().Where(liste =>
+                    liste.CliniqueID == clinique.CliniqueID &&
+                    liste.ReservationsActivees &&
+                    liste.DateEffectivite >= debutPeriode &&
+                    liste.DateEffectivite < finPeriode)
+                where clinique.EstActive && clinique.Statut == StatutApprobationEnum.Approuve
+                select new
+                {
+                    clinique.CliniqueID,
+                    clinique.NomClinique,
+                    adresse.Numero,
+                    adresse.Rue,
+                    adresse.Ville,
+                    adresse.Province,
+                    adresse.Pays,
+                    CodePostalClinique = geolocalisation.PostalCode,
+                    LatitudeClinique = geolocalisation.Latitude,
+                    LongitudeClinique = geolocalisation.Longitude,
+                    FuseauHoraire = geolocalisation.TimeZone,
+                    liste.ListeAttenteID,
+                    liste.DateEffectivite,
+                    liste.HeureOuverture,
+                    liste.HeureFermeture,
+                    liste.IsOuverte,
+                    PlacesLibres = _context.PlagesHoraires
+                        .Where(plage => plage.ListeAttenteID == liste.ListeAttenteID)
+                        .SelectMany(plage => plage.Consultations)
+                        .Count(consultation =>
+                            consultation.StatutConsultation == StatutConsultation.DisponiblePourReservation)
+                }).ToListAsync();
+
+            var resultats = new List<CliniqueProximiteVM>();
+            foreach (var liste in listes)
+            {
+                var maintenantLocale = CliniqueTimeZone.ConvertUtcToLocal(maintenantUtc, liste.FuseauHoraire);
+                if (liste.DateEffectivite.Date != maintenantLocale.Date ||
+                    maintenantLocale.TimeOfDay >= liste.HeureFermeture)
+                {
+                    continue;
+                }
+
+                EtatCliniqueProximite etat;
+                if (maintenantLocale.TimeOfDay < liste.HeureOuverture)
+                {
+                    etat = EtatCliniqueProximite.OuvreBientot;
+                }
+                else if (liste.IsOuverte && liste.PlacesLibres > 0)
+                {
+                    etat = EtatCliniqueProximite.PlacesDisponibles;
+                }
+                else if (liste.PlacesLibres == 0)
+                {
+                    etat = EtatCliniqueProximite.Complete;
+                }
+                else
+                {
+                    continue;
+                }
+
+                resultats.Add(new CliniqueProximiteVM
+                {
+                    CliniqueID = liste.CliniqueID,
+                    Nom = liste.NomClinique,
+                    Ville = liste.Ville,
+                    AdresseComplete = $"{liste.Numero} {liste.Rue}, {liste.Ville}, {liste.Province}, {liste.Pays}, {liste.CodePostalClinique}",
+                    DistanceKm = _adresseService.CalculerDistance(
+                        patientLocation.Latitude,
+                        patientLocation.Longitude,
+                        liste.LatitudeClinique,
+                        liste.LongitudeClinique),
+                    Etat = etat,
+                    PlacesLibres = liste.PlacesLibres,
+                    HeureOuverture = liste.HeureOuverture,
+                    HeureFermeture = liste.HeureFermeture,
+                    ListeAttenteID = liste.ListeAttenteID,
+                    Latitude = liste.LatitudeClinique,
+                    Longitude = liste.LongitudeClinique,
+                    LatitudePatient = patientLocation.Latitude,
+                    LongitudePatient = patientLocation.Longitude
+                });
+            }
+
+            return resultats
+                .OrderBy(resultat => resultat.Etat)
+                .ThenBy(resultat => resultat.DistanceKm)
+                .Take(max)
+                .ToList();
         }
 
 

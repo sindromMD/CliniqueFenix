@@ -1,36 +1,6 @@
-﻿@*@using System.Security.Claims
-
-@{
-    ViewData["Title"] = "Home Page";
-    var isAuthenticated = Context.User.Identity.IsAuthenticated;
-    var userEmail = isAuthenticated ? Context.User.FindFirst(ClaimTypes.Email)?.Value : null;
-    var userName = User.Identity.Name;
-}
-
-@if (isAuthenticated)
-{
-    <li class="nav-item mx-3">
-        <div class="p1 welcome"> <span class="text-light">Welcome : </span>@userName</div>
-    </li>
-    <li class="nav-item mx-3">
-        <a asp-area="Patients" asp-controller="Home" asp-action="Logout" class="p1 pb-0">
-                <i class="fa-solid fa-right-from-bracket fa-flip-horizontal"></i>
-                OUT
-        </a>
-    </li>
-}
-else
-{
-    <li class="nav-item mx-3">
-        <a class="p1" id="login" asp-area="Patients" asp-controller="Home" asp-action="Login">
-            IN
-            <i class="fa-solid fa-right-to-bracket"></i>
-        </a>
-    </li>
-}
-*@
-
 @using Microsoft.AspNetCore.Identity
+@using Clinique2000_Utility.Constants
+@using Clinique2000_Utility.Enum
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 @inject Clinique2000_Services.IServices.IClinique2000Services _service
@@ -41,35 +11,100 @@ else
     var patient = identityUser is null
         ? null
         : await _service.patient.GetPatientParUserIdAsync(identityUser.Id);
+    var employe = identityUser?.Email is null
+        ? null
+        : await _service.employesClinique.VerifierSiUserAuthEstEmploye(identityUser.Email);
+    var nomAffiche = patient is not null
+        ? $"{patient.Prenom} {patient.Nom}"
+        : employe is not null
+            ? $"{employe.EmployeCliniquePrenom} {employe.EmployeCliniqueNom}"
+            : User.Identity?.Name is { } userName && !userName.Contains('@')
+                ? userName
+                : "Mon compte";
+    var initiales = string.Concat(
+        nomAffiche.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(part => char.ToUpperInvariant(part[0])));
 
-    <li class="nav-item mx-2 d-flex align-items-center">
-        @if (patient is not null)
-        {
-            <a asp-area="Patients" asp-controller="Patients" asp-action="Details" asp-route-id="@patient.PatientId" class="nav-link custom-nav-link">
-                Bienvenue : @User.Identity?.Name!
-            </a>
-        }
-        else
-        {
-            <a asp-area="Patients" asp-controller="Patients" asp-action="Create" class="nav-link custom-nav-link">
-                Bienvenue : @User.Identity?.Name!
-            </a>
-        }
-    </li>
-    <li class="nav-item mx-2">
-        <form id="logoutForm" class="d-flex align-items-center" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-            <button id="logout" type="submit" class="nav-link custom-nav-link">
-                <i class="fa-solid fa-right-from-bracket fa-flip-horizontal"></i>
-                Déconnexion
-            </button>
-        </form>
+    <li class="nav-item dropdown mx-2">
+        <button class="nav-link custom-nav-link dropdown-toggle account-menu__toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu du compte">
+            <span class="account-menu__avatar" aria-hidden="true">@initiales</span>
+            <span class="account-menu__name">@nomAffiche</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end account-menu">
+            <li class="account-menu__identity">
+                <strong>@nomAffiche</strong>
+                @if (!string.IsNullOrWhiteSpace(identityUser?.Email))
+                {
+                    <span>@identityUser.Email</span>
+                }
+                <div class="account-menu__roles">
+                    @if (User.IsInRole(AppConstants.PatientRole))
+                    {
+                        <span>Patient</span>
+                    }
+                    @if (employe?.EmployeCliniquePosition == EmployeCliniquePosition.Receptionniste)
+                    {
+                        <span>Réceptionniste</span>
+                    }
+                    @if (employe?.EmployeCliniquePosition == EmployeCliniquePosition.AdminClinique ||
+                         User.IsInRole(AppConstants.AdminCliniqueRole))
+                    {
+                        <span>Administrateur de clinique</span>
+                    }
+                    @if (User.IsInRole(AppConstants.SuperAdminRole))
+                    {
+                        <span>Super administrateur</span>
+                    }
+                </div>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                @if (patient is not null)
+                {
+                    <a asp-area="Patients" asp-controller="Patients" asp-action="Details"
+                       asp-route-id="@patient.PatientId" class="dropdown-item account-menu__item">
+                        <span class="account-menu__icon" aria-hidden="true">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <span>Mon profil</span>
+                    </a>
+                }
+                else
+                {
+                    <a asp-area="Patients" asp-controller="Patients" asp-action="Create"
+                       class="dropdown-item account-menu__item">
+                        <span class="account-menu__icon" aria-hidden="true">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <span>Créer le dossier</span>
+                    </a>
+                }
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+                <form asp-area="Identity" asp-page="/Account/Logout"
+                      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                      method="post" class="account-menu__logout-form">
+                    <button type="submit" class="dropdown-item account-menu__item account-menu__item--logout">
+                        <span class="account-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        </span>
+                        <span>Déconnexion</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
     </li>
 }
 else
 {
     <li class="nav-item mx-2">
-        <form id="external-account" class="d-flex align-items-center" asp-area="Identity" asp-page="/Account/ExternalLogin" asp-route-returnUrl="@Url.Content("~/")" method="post">
-            <button type="submit" class="nav-link custom-nav-link" name="provider" value="Google" title="Log in using your Google account">
+        <form id="external-account" class="d-flex align-items-center" asp-area="Identity"
+              asp-page="/Account/ExternalLogin" asp-route-returnUrl="@Url.Content("~/")" method="post">
+            <button type="submit" class="nav-link custom-nav-link" name="provider" value="Google"
+                    title="Log in using your Google account">
                 Connexion
                 <i class="fa-solid fa-right-to-bracket"></i>
             </button>

@@ -316,6 +316,18 @@ namespace Clinique2000_MVC.Areas.Cliniques.Controllers
                         administrateurProprietaire ||
                         User.IsInRole(AppConstants.SuperAdminRole);
 
+                    if (authentifie &&
+                        !estPersonnelClinique &&
+                        !await _services.patient.UserAuthEstPatientAsync())
+                    {
+                        TempData[AppConstants.Info] = "Vous devez être un patient pour consulter une liste d'attente.";
+                        return RedirectToAction("Create", "Patients", new
+                        {
+                            area = "Patients",
+                            returnUrl = Url.Action(nameof(DetailsOrdonnes), new { id })
+                        });
+                    }
+
                     listeAttenteVM.AfficherNomsPatients = estPersonnelClinique;
                     listeAttenteVM.EstPatientSeulement = !estPersonnelClinique;
 

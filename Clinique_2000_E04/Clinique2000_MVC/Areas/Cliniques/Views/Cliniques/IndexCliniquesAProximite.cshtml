@@ -1,181 +1,106 @@
-﻿@model IEnumerable<CliniqueDistanceVM>
+@using System.Globalization
+@using System.Text.Json
+@using Clinique2000_Core.ViewModels
+@model IReadOnlyList<CliniqueProximiteVM>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Cliniques à proximité";
+    var cliniques = Model ?? Array.Empty<CliniqueProximiteVM>();
 }
-<!-- Page modale explication calcul distance -->
-@*<div id="myModal" class="modal">
-    <div class="modal-content">
-        <span class="close">&times;</span>
-        <div class="text-center">
-            <h2>Distance</h2>
-            <p>La distance en kilomètres affichée pour chaque clinique de cette liste est approximative.</p>
-        </div>
-    </div>
-</div>
-*@
 
+<main class="nearby-page container py-5">
+    <header class="text-center mb-4">
+        <p class="nearby-eyebrow">Près de chez vous</p>
+        <h1>Cliniques à proximité</h1>
+        <p class="text-secondary">Jusqu'à cinq cliniques, classées selon leurs places et leur distance.</p>
+    </header>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin="" />
-
-       <!-- Make sure you put this AFTER Leaflet's CSS -->
- <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-     crossorigin=""></script>
-
-
-<div class="margin-container-index">
-    <h1 class="text-center">Cliniques à proximité</h1>
-    <div class="row">
-        <div class="col-1"></div>
-        <div class="col-6" style="display: flex;margin:20px 0">
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-1">
-        </div>
-        <div class="col-10">
-            <div class="card mb-4">
-                <div class="card-header card-header-datatables h4 text-light">
-                    <i class="fa-solid fa-location-dot me-1" style="color: #fff;"></i>
-                    Cliniques à proximité
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive mx-auto">
-                        <table class="table hover order-column" id="dataTableDistance">
-                            <thead>
-                                <tr>
-                                    <th>@Html.DisplayNameFor(model => model.Clinique.NomClinique)</a></th>
-                                    <th>@Html.DisplayNameFor(model => model.HeureProchaineConsultation)</th>
-                                    <th class="justify-content-center align-items-center" style="width:130px">
-                                        @Html.DisplayNameFor(model => model.Distance) (km)
-                                        <button type="button" class="btn btnRound"
-                                                data-bs-toggle="popover" data-bs-placement="right"
-                                                data-bs-custom-class="custom-popover"
-                                                data-bs-title="Distance"
-                                                data-bs-trigger="hover focus"
-                                                data-bs-content="La distance en kilomètres affichée pour chaque clinique de cette liste est approximative.">
-                                            <i class="fa-solid fa-circle-info" style="color: #3db38f;"></i>
-                                        </button>
-                                        @*<i id="openModalBtn" style="  color: #023373;" class="fa-solid fa-circle-info fa-lg"></i>*@
-                                    </th>
-                                    <th>@Html.DisplayNameFor(model => model.Clinique.Adresse)</th>
-
-                                    <th></th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var item in Model)
-                                {
-                                    var listeAttenteId = item.Clinique.ListeAttente.Where(x => x.CliniqueID == item.Clinique.CliniqueID && x.ReservationsActivees && x.IsOuverte).First()?.ListeAttenteID;
-                                    string concatenatedAddress = $"{item.Clinique.Adresse.Numero} {item.Clinique.Adresse.Rue}, {item.Clinique.Adresse.Ville}, {item.Clinique.Adresse.Province}, {item.Clinique.Adresse.Pays}, {item.Clinique.Adresse.CodePostal}";
-
-                                    <tr>
-                                        <td>
-                                            <a>@Html.DisplayFor(modelItem => item.Clinique.NomClinique)</a>
-                                        </td>
-                                        <td>@Html.DisplayFor(modelItem => item.HeureProchaineConsultation)</td>
-                                        <td>@Html.DisplayFor(modelItem => item.Distance)</td>
-                                        <td>@concatenatedAddress</td>
-                                        <td class="clinic-row" data-clinic-id="@item.Clinique.CliniqueID">
-                                            @if (listeAttenteId != null)
-                                            {
-                                                <a asp-area="Cliniques" asp-controller="ListeAttente" asp-action="DetailsOrdonnes" asp-route-id="@listeAttenteId" class="smBtn button-blue-action " style="width:auto">Voir la liste d'attente</a>
-                                            }
-                                        </td>
-                                        <td>
-                                            <a asp-area="Cliniques" asp-controller="Cliniques" asp-action="CreateCritique" asp-route-id="@item.Clinique.CliniqueID" class="smBtn button-blue-action" style="width:auto">Écrire une critique</a>
-                                        </td>
-                                    </tr>
-                                } 
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-1">
-        </div>
-    </div>
-</div>
-<div id="waitingListsContainer"></div>
-
-
-<div id="map" style="width: 100%; height: 400px; " class="container"></div>
-
-
-@section Scripts {
-    <script>
-        var map = L.map('map').setView([@ViewBag.PatientLatitude, @ViewBag.PatientLongitude], 12);
-
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }).addTo(map);
-
-        var patientIcon = L.icon({
-            iconUrl: '@Url.Content("~/images/Usericon2.png")', // This will resolve to the correct path for your icon
-            iconSize: [30, 60], // Size of the icon
-            iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
-            popupAnchor: [-3, -76] // Point from which the popup should open relative to the iconAnchor
-        });
-        var cliniqueIcon = L.icon({
-            iconUrl: '@Url.Content("~/images/CliniqueIcon.png")', // This will resolve to the correct path for your icon
-            iconSize: [30, 50], // Size of the icon
-            iconAnchor: [22, 94], // Point of the icon which will correspond to marker's location
-            popupAnchor: [-3, -76] // Point from which the popup should open relative to the iconAnchor
-        });
-
-        L.marker([@ViewBag.PatientLatitude, @ViewBag.PatientLongitude], { icon: patientIcon }).addTo(map)
-            .bindPopup('Vous ête ici')
-            .openPopup();
-
-        // Ajouter des marqueurs pour chaque clinique
-        @foreach (var clinique in Model)
-        {
-            if (clinique.Clinique != null)
+    @if (cliniques.Count == 0)
+    {
+        <div class="alert alert-info" role="status">Aucune clinique n'a de disponibilité aujourd'hui.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-lg-2 g-4">
+            @foreach (var clinique in cliniques)
             {
-                <text>
-                                    var clinicLat = @clinique.CliniqueLatitude;
-                var clinicLng = @clinique.CliniqueLongitude
-                var clinicMarker = L.marker([clinicLat, clinicLng], { icon: cliniqueIcon }).addTo(map)
-                    .bindPopup('<b>' + '@clinique.Clinique.NomClinique' + '  ' + '@clinique.Distance' + 'Km' + '</b><br />' );
+                var etat = clinique.Etat switch
+                {
+                    EtatCliniqueProximite.PlacesDisponibles => $"{clinique.PlacesLibres} place{(clinique.PlacesLibres == 1 ? "" : "s")}",
+                    EtatCliniqueProximite.Complete => "Complète",
+                    _ => $"Ouvre à {clinique.HeureOuverture:hh\\:mm}"
+                };
+                var classeEtat = clinique.Etat switch
+                {
+                    EtatCliniqueProximite.PlacesDisponibles => "nearby-status--available",
+                    EtatCliniqueProximite.Complete => "nearby-status--full",
+                    _ => "nearby-status--soon"
+                };
 
-                </text>
+                <div class="col">
+                    <article class="nearby-clinic-card h-100">
+                        <div class="d-flex align-items-start justify-content-between gap-3">
+                            <h2>@clinique.Nom</h2>
+                            <span class="nearby-status @classeEtat">@etat</span>
+                        </div>
+                        <p class="nearby-clinic-meta">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i> @clinique.Ville
+                            <span aria-hidden="true">·</span> @clinique.DistanceKm.ToString("0.0", CultureInfo.InvariantCulture) km
+                        </p>
+                        <p class="nearby-clinic-meta">
+                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                            @clinique.HeureOuverture.ToString(@"hh\:mm") – @clinique.HeureFermeture.ToString(@"hh\:mm")
+                        </p>
+                        <div class="nearby-clinic-actions">
+                            @if (clinique.Etat == EtatCliniqueProximite.Complete)
+                            {
+                                <button type="button" class="btn button-white-action" disabled>Liste complète</button>
+                            }
+                            else
+                            {
+                                <a asp-area="" asp-controller="Home" asp-action="OuvrirListe"
+                                   asp-route-id="@clinique.ListeAttenteID"
+                                   class="btn @(clinique.Etat == EtatCliniqueProximite.PlacesDisponibles ? "button-green-action" : "button-white-action")">
+                                    @(clinique.Etat == EtatCliniqueProximite.PlacesDisponibles ? "Voir la liste d'attente" : "Voir les détails")
+                                </a>
+                            }
+                            <a asp-area="Cliniques" asp-controller="Cliniques" asp-action="CreateCritique"
+                               asp-route-id="@clinique.CliniqueID" class="btn smBtn button-blue-action">
+                                Écrire une critique
+                            </a>
+                        </div>
+                    </article>
+                </div>
             }
-        }
+        </div>
 
-    </script>
+        <div id="map" class="nearby-map mt-4" role="region" aria-label="Carte des cliniques à proximité"></div>
+    }
+</main>
+
+@if (cliniques.Count > 0)
+{
+    @section Scripts {
+        <script>
+            const clinics = @Html.Raw(JsonSerializer.Serialize(cliniques.Select(clinic => new
+            {
+                name = clinic.Nom,
+                city = clinic.Ville,
+                distance = clinic.DistanceKm,
+                latitude = clinic.Latitude,
+                longitude = clinic.Longitude
+            })));
+            const map = L.map('map').setView([clinics[0].latitude, clinics[0].longitude], 12);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            L.marker([clinics[0].latitudePatient, clinics[0].longitudePatient])
+                .addTo(map)
+                .bindPopup("Votre localisation");
+            clinics.forEach(clinic => {
+                L.marker([clinic.latitude, clinic.longitude]).addTo(map)
+                    .bindPopup(`<strong>${clinic.name}</strong><br>${clinic.city} · ${clinic.distance} km`);
+            });
+        </script>
+    }
 }
-
-
-
-<script>
-    //// Get modal element
-    //var modal = document.getElementById("myModal");
-
-    //// Get the button that opens the modal
-    //var btn = document.getElementById("openModalBtn");
-
-    //// Get the <span> element that closes the modal
-    //var span = document.getElementsByClassName("close")[0];
-
-    //// When the user clicks the button, open the modal
-    //btn.onclick = function () {
-    //    modal.style.display = "block";
-    //}
-
-    //// When the user clicks on <span> (x), close the modal
-    //span.onclick = function () {
-    //    modal.style.display = "none";
-    //}
-
-    //// When the user clicks anywhere outside of the modal, close it
-    //window.onclick = function (event) {
-    //    if (event.target == modal) {
-    //        modal.style.display = "none";
-    //    }
-    //}
-</script>

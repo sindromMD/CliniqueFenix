@@ -3,6 +3,7 @@
 @{
     var btnText = "S'enregistrer";
     ViewData["Title"] = "Créer un profil";
+    var returnUrl = ViewData["ReturnUrl"] as string ?? string.Empty;
 }
 
 <div class="container-fluid mb-5">
@@ -26,6 +27,7 @@
                 <!--region input Hidden-->
                 <input asp-for="@Model.UserId" class="form-control" type="hidden" />
                 <input asp-for="@Model.Courriel" class="form-control" type="hidden" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
 
                 <!--Nom Patient-->
                 <div class="row justify-content-center">

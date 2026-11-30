@@ -11,6 +11,8 @@ namespace Clinique2000_Services.IServices
     {
         Task<bool> VerifierCodePostalValideAsync(string codePostal);
         Task<double> CalculerDistanceEntre2CodesPostaux(string postalCode1, string postalCode2);
-        Task<AdressesQuebec> GetLocationByPostalCodeAsync(string postalCode);
+        Task<AdressesQuebec?> GetLocationByPostalCodeAsync(string postalCode);
+        string NormaliserCodePostal(string postalCode);
+        double CalculerDistance(double latitude1, double longitude1, double latitude2, double longitude2);
     }
 }

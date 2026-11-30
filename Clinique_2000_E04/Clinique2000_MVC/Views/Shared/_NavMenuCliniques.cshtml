@@ -1,114 +1,195 @@
-@inject Clinique2000_Services.IServices.IClinique2000Services _service;
-@using System.Security.Claims;
+@inject Clinique2000_Services.IServices.IClinique2000Services _service
+@using System.Security.Claims
 
-
-
-
-@if (this.User.Identity.IsAuthenticated)
+@if (User.Identity?.IsAuthenticated == true)
 {
-    var btnTitre1 = "Liste des cliniques";
-    var btnTitre2 = "Inscrire une clinique";
-    var btnTitre3 = "Cliniques à proximité";
-    var btnTitre4 = "Listes d'attente";
-    var btnTitre5 = "Approbation cliniques";
-    var btnTitre6 = "Cliniques refusées";
     var email = User.FindFirstValue(ClaimTypes.Email);
     var estPatient = await _service.patient.UserAuthEstPatientAsync();
     var employe = await _service.employesClinique.VerifierSiUserAuthEstEmploye(email);
-    <li class="btn-group nav-item mx-2">
-        <a class="nav-link custom-nav-link" style="color:white" data-bs-toggle="dropdown" aria-expanded="false">
+    var estGestionnaireClinique =
+        User.IsInRole(AppConstants.AdminCliniqueRole) ||
+        User.IsInRole(AppConstants.SuperAdminRole) ||
+        employe != null;
+    var peutGererListesAttente =
+        User.IsInRole(AppConstants.AdminCliniqueRole) ||
+        User.IsInRole(AppConstants.SuperAdminRole) ||
+        employe?.EmployeCliniquePosition == EmployeCliniquePosition.Receptionniste;
+
+    <li class="nav-item dropdown mx-2 site-nav-dropdown">
+        <button class="nav-link custom-nav-link dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
             Clinique
-        <i class="fa-solid fa-caret-down"></i>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end">
-            @if(this.User.IsInRole(AppConstants.AdminCliniqueRole) || this.User.IsInRole(AppConstants.SuperAdminRole)
-            || employe != null )
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end site-header-menu" aria-label="Menu Clinique">
+            <li class="site-header-menu__section-label">Cliniques</li>
+            <li>
+                @if (estPatient)
+                {
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Cliniques" asp-controller="Cliniques" asp-action="IndexCliniquesAProximite">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Cliniques à proximité</strong>
+                            <small>Trouvez une clinique ouverte près de vous</small>
+                        </span>
+                    </a>
+                }
+                else
+                {
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="proximite">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Cliniques à proximité</strong>
+                            <small>Trouvez une clinique ouverte près de vous</small>
+                        </span>
+                    </a>
+                }
+            </li>
+            <li>
+                <a class="dropdown-item site-header-menu__link"
+                   asp-area="Cliniques" asp-controller="Cliniques" asp-action="Create">
+                    <span class="site-header-menu__icon" aria-hidden="true">
+                        <i class="fa-solid fa-square-plus"></i>
+                    </span>
+                    <span class="site-header-menu__copy">
+                        <strong>Inscrire une clinique</strong>
+                        <small>Ajoutez votre clinique à Clinique2000</small>
+                    </span>
+                </a>
+            </li>
+
+            @if (peutGererListesAttente)
             {
+                <li><hr class="dropdown-divider" /></li>
+                <li class="site-header-menu__section-label">Personnel de la clinique</li>
                 <li>
-                    <a class="dropdown-item" asp-area="Cliniques" asp-controller="Cliniques" asp-action="Index">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre1
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-list-ul"></i>
-                            </div>
-                        </div>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Cliniques" asp-controller="ListeAttente" asp-action="Index">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Tableau de bord</strong>
+                            <small>Listes d'attente et statistiques</small>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Cliniques" asp-controller="ListeAttente" asp-action="Create">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-list-check"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Créer une liste d'attente</strong>
+                            <small>Ouvrez les réservations d'une journée</small>
+                        </span>
                     </a>
                 </li>
             }
+
+            @if (estGestionnaireClinique || User.IsInRole(AppConstants.SuperAdminRole))
+            {
+                <li><hr class="dropdown-divider" /></li>
+                <li class="site-header-menu__section-label">Administration</li>
                 <li>
-                    <a class="dropdown-item" asp-area="Cliniques" asp-controller="Cliniques" asp-action="Create">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre2
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-notes-medical"></i>
-                            </div>
-                        </div>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Cliniques" asp-controller="Cliniques" asp-action="Index">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-hospital"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Liste des cliniques</strong>
+                            <small>Consultez les cliniques associées à votre compte</small>
+                        </span>
                     </a>
                 </li>
-            @if(estPatient)
+                @if (employe?.EmployeCliniquePosition == EmployeCliniquePosition.Medecin)
+                {
+                    <li>
+                        <a class="dropdown-item site-header-menu__link"
+                           asp-area="Cliniques" asp-controller="EmployesCliniques" asp-action="Details"
+                           asp-route-id="@employe.EmployeCliniqueID">
+                            <span class="site-header-menu__icon" aria-hidden="true">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </span>
+                            <span class="site-header-menu__copy">
+                                <strong>Mon espace employé</strong>
+                                <small>Consultez votre profil de clinique</small>
+                            </span>
+                        </a>
+                    </li>
+                }
+                else if (User.IsInRole(AppConstants.AdminCliniqueRole) ||
+                         User.IsInRole(AppConstants.SuperAdminRole))
+                {
+                    <li>
+                        <a class="dropdown-item site-header-menu__link"
+                           asp-area="Cliniques" asp-controller="EmployesCliniques" asp-action="Index">
+                            <span class="site-header-menu__icon" aria-hidden="true">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                            <span class="site-header-menu__copy">
+                                <strong>Employés</strong>
+                                <small>Gérez les accès à la clinique</small>
+                            </span>
+                        </a>
+                    </li>
+                }
+            }
+
+            @if (User.IsInRole(AppConstants.SuperAdminRole))
             {
                 <li>
-                    <a class="dropdown-item" asp-area="Cliniques" asp-controller="Cliniques" asp-action="IndexCliniquesAProximite">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre3
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                        </div>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Admin" asp-controller="Admin" asp-action="Approbation" asp-route-id="clinique">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Approbation des cliniques</strong>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Admin" asp-controller="Admin" asp-action="Approbation" asp-route-id="cliniquesrefusees">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Cliniques refusées</strong>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Admin" asp-controller="Admin" asp-action="Approbation" asp-route-id="utilisateur">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-user-check"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Approbation des utilisateurs</strong>
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Admin" asp-controller="Admin" asp-action="BackupDatabase">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-database"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Sauvegarde de la base de données</strong>
+                        </span>
                     </a>
                 </li>
             }
-        @if (User.IsInRole(AppConstants.AdminCliniqueRole) || User.IsInRole(AppConstants.SuperAdminRole) 
-            || employe != null && employe.EmployeCliniquePosition == EmployeCliniquePosition.Receptionniste)
-            {
-                <li>
-                     <a class="dropdown-item" asp-area="Cliniques" asp-controller="ListeAttente" asp-action="Index">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre4
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-calendar-days"></i>
-                            </div>
-                        </div>
-                  
-                    </a>
-                </li>
-            }
-        @if (User.IsInRole(AppConstants.SuperAdminRole))
-            {
-                <li>
-                    <a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Approbation" asp-route-id="clinique">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre5
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-check"></i>
-                            </div>
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a class="dropdown-item" asp-area="Admin" asp-controller="Admin" asp-action="Approbation" asp-route-id="cliniquesrefusees">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre6
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-xmark"></i>
-                            </div>
-                        </div>
-                    </a>
-                </li>
-            }
-           
         </ul>
     </li>
 }

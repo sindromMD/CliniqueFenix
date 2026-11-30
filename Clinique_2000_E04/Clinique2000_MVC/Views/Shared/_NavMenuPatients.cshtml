@@ -1,68 +1,78 @@
-﻿@inject Clinique2000_Services.IServices.IClinique2000Services _service;
-@using System.Security.Claims;
+@inject Clinique2000_Services.IServices.IClinique2000Services _service
 
-@if (this.User.Identity.IsAuthenticated)
+@if (User.Identity?.IsAuthenticated == true)
 {
-    var btnTitre1 = "Liste des patients";
-    var btnTitre2 = "Créer le dossier";
-    var btnTitre3 = "Mon profil";
-    var btnTitre4 = "";
     var user = await _service.patient.GetUserAuthAsync();
-    EmployesClinique? employe = await _service.employesClinique.VerifierSiUserAuthEstEmploye(user.Email);
-    Patient? patient = await _service.patient.GetPatientParUserIdAsync(user.Id);
-    <li class="btn-group nav-item mx-2">
-    <a class="nav-link custom-nav-link" style="color:white" data-bs-toggle="dropdown" aria-expanded="false">
-       Patient
-            <i class="fa-solid fa-caret-down"></i>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end text-center">
-            @if (this.User.IsInRole(AppConstants.SuperAdminRole) @* || employe != null *@)
+    var patient = await _service.patient.GetPatientParUserIdAsync(user.Id);
+
+    <li class="nav-item dropdown mx-2 site-nav-dropdown">
+        <button class="nav-link custom-nav-link dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+            Patient
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end site-header-menu patient-menu" aria-label="Menu Patient">
+            <li class="site-header-menu__section-label">Espace patient</li>
+            @if (patient is not null)
             {
                 <li>
-                    <a class="dropdown-item" asp-area="Patients" asp-controller="Patients" asp-action="Index">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre1
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-people-group"></i>
-                            </div>
-                        </div>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Patients" asp-controller="Patients" asp-action="Details"
+                       asp-route-id="@patient.PatientId" asp-fragment="mon-dossier">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Mon dossier</strong>
+                            <small>Vos informations de santé</small>
+                        </span>
                     </a>
                 </li>
-            }
-        
-  
-            @if (patient!=null)
-            {
                 <li>
-                    <a class="dropdown-item" asp-area="Patients" asp-controller="Patients" asp-action="Details" asp-route-id=@patient.PatientId>
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre3
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-notes-medical"></i>
-                            </div>
-                        </div>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Patients" asp-controller="Patients" asp-action="Details"
+                       asp-route-id="@patient.PatientId" asp-fragment="rendez-vous">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-regular fa-calendar"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Mes rendez-vous</strong>
+                            <small>Prochain rendez-vous et historique</small>
+                        </span>
                     </a>
                 </li>
             }
             else
             {
                 <li>
-                    <a class="dropdown-item" asp-area="Patients" asp-controller="Patients" asp-action="Create">
-                        <div class="row">
-                            <div class="col text-start">
-                                @btnTitre2
-                            </div>
-                            <div class="col text-end">
-                                <i class="fa-solid fa-hospital-user"></i>
-                            </div>
-                        </div>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Patients" asp-controller="Patients" asp-action="Create">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-regular fa-user"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Créer mon dossier</strong>
+                            <small>Complétez vos informations de santé</small>
+                        </span>
                     </a>
                 </li>
             }
-    </ul>
+
+            @if (User.IsInRole(AppConstants.SuperAdminRole))
+            {
+                <li><hr class="dropdown-divider" /></li>
+                <li class="site-header-menu__section-label">Administration</li>
+                <li>
+                    <a class="dropdown-item site-header-menu__link"
+                       asp-area="Patients" asp-controller="Patients" asp-action="Index">
+                        <span class="site-header-menu__icon" aria-hidden="true">
+                            <i class="fa-solid fa-people-group"></i>
+                        </span>
+                        <span class="site-header-menu__copy">
+                            <strong>Liste des patients</strong>
+                        </span>
+                    </a>
+                </li>
+            }
+        </ul>
     </li>
 }

@@ -27,11 +27,10 @@
 </head>
 <body>
 
-    <header>
+    <header class="site-header">
         <div class="container">
-            <nav class="navbar navbar-expand-lg navbar-light">
-                <!-- Logo -->
-                <a class="navbar-brand " asp-area="" asp-controller="Home" asp-action="Index">
+            <nav class="navbar navbar-expand-lg site-nav">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
                     <div class="site-logo">
                         <figure id="logo">
                             <svg width="100%" height="100%" viewBox="0 0 148 128">
@@ -51,51 +50,37 @@
                             </div>
                         </div>
                     </div>
-
-                
-@*                     <img src="/images/logo.png" alt="logo" class="d-inline-block align-top h-logo"> *@
                 </a>
 
-
-                <!-- Navbar Toggler -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler site-nav-toggle" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#siteNavigation" aria-controls="siteNavigation" aria-label="Ouvrir le menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Navbar Content -->
-                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                    <ul class="navbar-nav">
-                        <li class="btn-group nav-item mx-2">
-                            <a style="color:white;" class="nav-link custom-nav-link" asp-area="" asp-controller="Home" asp-action="Index">
-                                <i class="fa-solid fa-house"></i>
-                            </a>
-                        </li>
-                        @* <li class="btn-group nav-item mx-2">
-                            @await Html.PartialAsync("_NavMenuAdmin")
-                        </li> *@
-                        
-                        @await Html.PartialAsync("_NavMenuCliniques")
-                        @await Html.PartialAsync("_NavMenuPatients")
-                        @await Html.PartialAsync("_NavMenuEmployes")                      
-                        @await Html.PartialAsync("_NavMenuAPI")
-                        
-                        @if (!User.Identity.IsAuthenticated)
-                        {
-                            <li class="btn-group nav-item mx-2">
-                                <a asp-area="Identity" asp-page="/Account/Register" style="margin-bottom: 0px; color: white; text-decoration:none; padding-top: 8px">S'enregistrer</a>
+                <div class="offcanvas-lg offcanvas-end site-navigation" tabindex="-1" id="siteNavigation" aria-label="Navigation principale">
+                    <div class="offcanvas-header d-lg-none">
+                        <h2 class="offcanvas-title">Menu</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#siteNavigation" aria-label="Fermer le menu"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav align-items-lg-center">
+                            <li class="nav-item mx-2">
+                                <a class="nav-link custom-nav-link" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Accueil">
+                                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                                </a>
                             </li>
-                        }
-                        <partial name="_LoginPartial" />
-
-@*                         <li class="nav-item mx-2">
-                            <a style="color:white;" class="nav-link custom-nav-link" asp-area="Cliniques" asp-controller="Consultation" asp-action="InfoConsultation">
-                                Rapport
-                            </a>
-                        </li> *@
-@*                        <li class="nav-item mx-2">
-                            <a style="color:white;" class="nav-link custom-nav-link" asp-area="Patients" asp-controller="home" asp-action="Index">Patient</a>
-                        </li>*@
-                    </ul>
+                            @await Html.PartialAsync("_NavMenuCliniques")
+                            @await Html.PartialAsync("_NavMenuPatients")
+                            @await Html.PartialAsync("_NavMenuAPI")
+                            @if (!User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item mx-2">
+                                    <a asp-area="Identity" asp-page="/Account/Register" class="nav-link custom-nav-link">S'enregistrer</a>
+                                </li>
+                            }
+                            <partial name="_LoginPartial" />
+                        </ul>
+                    </div>
                 </div>
             </nav>
         </div>
@@ -132,7 +117,15 @@
                     <h2 class="footer-heading">Liens rapides</h2>
                     <ul>
                         <li><a asp-area="" asp-controller="Home" asp-action="Index">Page d'accueil</a></li>
-                        <li><a asp-area="Identity" asp-page="/Account/Login">Se connecter</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="proximite">Cliniques à proximité</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li><a asp-area="Identity" asp-page="/Account/Manage/Index">Mon compte</a></li>
+                        }
+                        else
+                        {
+                            <li><a asp-area="Identity" asp-page="/Account/Login">Se connecter</a></li>
+                        }
                         <li><a asp-area="" asp-controller="Home" asp-action="Privacy">Confidentialité</a></li>
                     </ul>
                 </nav>
@@ -168,7 +161,7 @@
             </section>
 
             <div class="site-footer-bottom">
-                <span>Copyright &copy; 2024 Clinique2000</span>
+                <span>&copy; 2026 Clinique2000 · Tous droits réservés</span>
                 <a asp-area="" asp-controller="Home" asp-action="Privacy">Confidentialité</a>
             </div>
         </div>

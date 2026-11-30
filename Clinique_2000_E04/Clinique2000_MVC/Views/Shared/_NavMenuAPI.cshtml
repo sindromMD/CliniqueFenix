@@ -1,46 +1,36 @@
-﻿@inject Clinique2000_Services.IServices.IClinique2000Services _service;
-@using System.Security.Claims;
-
-
-@if (this.User.Identity.IsAuthenticated
-@* && await _service.api.UserPossedeUneCleAPI(this.User.Identity.Name) == true *@
-)
+@if (User.Identity?.IsAuthenticated == true)
 {
-    <li class="btn-group nav-item mx-2 dropdown">
-        <a class="nav-link custom-nav-link" style="color:white" data-bs-toggle="dropdown" aria-expanded="false">
-            Api
-            <i class="fa-solid fa-caret-down"></i>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end">
+    <li class="nav-item dropdown mx-2 site-nav-dropdown">
+        <button class="nav-link custom-nav-link dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+            API
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end site-header-menu" aria-label="Menu API">
+            <li class="site-header-menu__section-label">Outils API</li>
             <li>
-
-                <a class="dropdown-item" asp-area="admin" asp-controller="apimvc" asp-action="generateapikeyget">
-                    <div class="row">
-                        <div class="col text-start">
-                            Générer clé API
-                        </div>
-                        <div class="col text-end">
-                            <i class="fa-solid fa-notes-medical"></i>
-                        </div>
-                    </div>
+                <a class="dropdown-item site-header-menu__link"
+                   asp-area="admin" asp-controller="apimvc" asp-action="generateapikeyget">
+                    <span class="site-header-menu__icon" aria-hidden="true">
+                        <i class="fa-solid fa-key"></i>
+                    </span>
+                    <span class="site-header-menu__copy">
+                        <strong>Générer une clé API</strong>
+                        <small>Gérez l'accès aux services API</small>
+                    </span>
                 </a>
-
-
             </li>
             <li>
-                <a class="dropdown-item" asp-area="" asp-controller="Swagger" asp-action="Index">
-                    <div class="row">
-                        <div class="col text-start">
-                            Swagger
-                        </div>
-                        <div class="col text-end">
-                            <i class="fa-solid fa-arrows-turn-to-dots"></i>
-                        </div>
-                    </div>
+                <a class="dropdown-item site-header-menu__link"
+                   asp-area="" asp-controller="Swagger" asp-action="Index">
+                    <span class="site-header-menu__icon" aria-hidden="true">
+                        <i class="fa-solid fa-code"></i>
+                    </span>
+                    <span class="site-header-menu__copy">
+                        <strong>Documentation API</strong>
+                        <small>Consultez les points de terminaison</small>
+                    </span>
                 </a>
-
             </li>
         </ul>
-           
     </li>
 }

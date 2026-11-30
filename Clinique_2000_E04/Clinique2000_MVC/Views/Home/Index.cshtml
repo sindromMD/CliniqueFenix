@@ -1,77 +1,235 @@
 @using System.Security.Claims;
 @using Clinique2000_Utility.Enum;
+@using Clinique2000_Core.ViewModels
 @model Patient;
-
-
-
 
 @{
     Layout = "~/Views/Shared/_Layout.cshtml";
-    var estConnecte = User.Identity.IsAuthenticated;
+    var estConnecte = User.Identity?.IsAuthenticated == true;
     var estPatient = Model != null;
     var aRendezVous = false;
-
+    var cliniquesProches = ViewData["CliniquesProches"] as IReadOnlyList<CliniqueProximiteVM>
+        ?? Array.Empty<CliniqueProximiteVM>();
+    var codePostalRecherche = ViewData["CodePostalRecherche"] as string ?? string.Empty;
+    var messageRecherche = ViewData["MessageRecherche"] as string ?? "Entrez votre code postal";
 }
 
-<section class="hero-home row g-0" data-aos="fade-up">
-    <div class="container-fluid hero-home-content">
-        <div class="hero-text">
-            <h1 class="text-left">Votre santé, notre priorité :<br>Clinique2000 à votre écoute.</h1>
-            <h4 class="text-left">
-                Clinique2000 vous relie aux meilleurs soins médicaux près de chez vous en quelques clics.
-            </h4>
-        </div>
-
-        <div class="hero-home-buttons p-0 ms-0">
-            @if (!estConnecte)
-            {
-                <form id="external-account" asp-area="Identity" asp-page="/Account/ExternalLogin" asp-route-returnUrl="@Url.Content("~/")" method="post" class="form-horizontal">
-                    <div>
-                        <button type="submit" class="btn button-green-action ms-0 px-3" name="provider" value="Google" title="Log in using your Google account">
-                            Vous Connecter  
-                            <i class="fa-solid fa-right-to-bracket"></i>
-                        </button>
-                    </div>
-
-                </form>
-                <p class="p3">Vous pouvez facilement vous connecter a notre systeme avec un simple clic <br />
-                    avec votre compte gmail. Simple et secour. </p>
-            }
-            else if (estConnecte && !estPatient)
-            {
-                <a asp-area="Patients" asp-controller="Patients" asp-action="Create" class="btn button-green-action ms-0 px-3">
-                    Inscrivez-vous pour un Rendez-Vous
-                </a>
-            }
-            else if (estConnecte && estPatient)
-            {
-               
-                aRendezVous = Model.Consultations.Any(c=>c.StatutConsultation==StatutConsultation.EnAttente);
-               
-                @if (!aRendezVous )
+<main class="home-page">
+    <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-hero__inner">
+            <div class="home-hero__intro">
+                <span class="home-eyebrow"><span aria-hidden="true"></span> Cliniques sans rendez-vous · inscription à distance</span>
+                @if (estConnecte && estPatient)
                 {
-                    <a asp-area="Cliniques" asp-controller="Cliniques" asp-action="IndexCliniquesAProximite" class="btn button-green-action ms-0 px-3">
-                    Prendre un Rendez-Vous
-                   </a>
+                    <h1 id="home-title">Bonjour @Model.Prenom, quelle clinique vous convient aujourd'hui?</h1>
                 }
-                else if (aRendezVous)
+                else
                 {
-                    <a asp-area="Patients" asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" class="btn button-green-action ms-0 px-3">
-                       Voir mon Rendez-Vous
+                    <h1 id="home-title">Votre santé, notre priorité : Clinique2000 à votre écoute.</h1>
+                }
+                <p class="home-hero__description">
+                    Clinique2000 vous relie aux soins médicaux près de chez vous en quelques clics.
+                </p>
+                <div class="home-hero__actions">
+                    @if (!estConnecte)
+                    {
+                        <form asp-area="Identity" asp-page="/Account/ExternalLogin" asp-route-returnUrl="@Url.Content("~/")" method="post">
+                            <button type="submit" class="btn button-green-action" name="provider" value="Google">
+                                Vous connecter <i class="fa-solid fa-right-to-bracket" style="margin-left: 5px;" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    }
+                    else if (!estPatient)
+                    {
+                        <a asp-area="Patients" asp-controller="Patients" asp-action="Create" class="btn button-green-action">
+                            Créer mon dossier patient
+                        </a>
+                    }
+                    else
+                    {
+                        aRendezVous = Model.Consultations?.Any(consultation =>
+                            consultation.StatutConsultation == StatutConsultation.EnAttente) == true;
+                        if (!aRendezVous)
+                        {
+                            <a asp-area="Cliniques" asp-controller="Cliniques" asp-action="IndexCliniquesAProximite" class="btn button-green-action">
+                                Prendre un rendez-vous
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-area="Patients" asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" class="btn button-green-action">
+                                Voir mon rendez-vous
+                            </a>
+                        }
+                    }
+                    <a class="btn button-white-action" href="#proximite">Cliniques à proximité</a>
+                </div>
+                @if (!estConnecte)
+                {
+                    <p class="home-hero__privacy"><i class="fa-solid fa-lock" aria-hidden="true"></i> Votre code postal n'est pas conservé.</p>
+                }
+                else if (aRendezVous && Model?.Consultations?.FirstOrDefault(c => c.StatutConsultation == StatutConsultation.EnAttente) is { } prochainRendezVous)
+                {
+                    <a class="home-next-appointment" asp-area="Patients" asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId">
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        <span><small>Votre prochain rendez-vous</small><strong>@prochainRendezVous.HeureDateDebutPrevue.ToString("dd/MM/yyyy · HH:mm")</strong></span>
+                        <span class="home-next-appointment__details">Détails</span>
                     </a>
                 }
-            }
-           
-        </div>
-    </div>
-  @*   <a asp-area="Cliniques" asp-controller="EmployesCliniques" asp-action="Index" id="rv"  class=" btn ms-0 px-3 btn-success">
-    Liste d'employés
-    </a> *@
+            </div>
 
-    @*<a asp-area="Cliniques" asp-controller="ListeAttente" asp-action="TestReservationSuccess" id="rv" class="ms-0 px-3 btn-create">
-    test reservation
-    </a>*@
-</section>
+            <section id="proximite" class="nearby-widget" aria-labelledby="nearby-title">
+                <div class="nearby-widget__heading">
+                    <h2 id="nearby-title">Cliniques près de chez vous</h2>
+                    <span><span aria-hidden="true"></span> En direct</span>
+                </div>
+                <form id="nearby-search" class="nearby-search" method="get" asp-area="" asp-controller="Home" asp-action="Index"
+                      data-search-url="@Url.Action("CliniquesProches", "Home")">
+                    <label class="visually-hidden" for="postal-code">Code postal</label>
+                    <span class="nearby-search__field">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <input id="postal-code" name="codePostal" value="@codePostalRecherche" maxlength="10"
+                               autocomplete="postal-code" placeholder="Code postal, ex. : J4G 2M6" />
+                    </span>
+                    <button type="submit" class="btn button-blue-action button-size-md nearby-search__submit">Rechercher</button>
+                </form>
+                <div id="nearby-results" class="nearby-results-region" aria-live="polite" aria-busy="false">
+                    @if (cliniquesProches.Count == 0)
+                    {
+                        <p class="nearby-empty" role="status">@messageRecherche</p>
+                    }
+                    else
+                    {
+                        @await Html.PartialAsync("_CliniquesProchesCards", cliniquesProches)
+                    }
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <section class="home-steps" aria-labelledby="steps-title">
+        <div class="home-section-container">
+            <header class="home-section-heading">
+                <p class="home-eyebrow">Comment ça marche</p>
+                <h2 id="steps-title">Votre place en clinique en 3 étapes</h2>
+            </header>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col"><article class="home-step-card"><span>1</span><h3>Trouvez une clinique</h3><p>Entrez votre code postal pour voir les cliniques ouvertes près de chez vous et leurs places disponibles.</p></article></div>
+                <div class="col"><article class="home-step-card"><span>2</span><h3>Réservez votre place</h3><p>Choisissez l'heure qui vous convient. Un seul rendez-vous actif à la fois.</p></article></div>
+                <div class="col"><article class="home-step-card"><span>3</span><h3>Présentez-vous à l'heure</h3><p>Vous pouvez annuler avant l'heure du rendez-vous. Une absence est annulée à la fermeture de la clinique.</p></article></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-nearby-band" aria-labelledby="open-clinics-title">
+        <div class="home-section-container home-nearby-band__inner">
+            <div>
+                <p class="home-eyebrow">Près de chez vous</p>
+                <h2 id="open-clinics-title">Cliniques ouvertes aujourd'hui</h2>
+                <p>Consultez les disponibilités autour de vous selon votre code postal.</p>
+            </div>
+            <a class="btn button-white-action" href="#proximite">Rechercher une clinique <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <section class="home-audiences" aria-labelledby="patients-title">
+        <div class="home-section-container">
+            <div class="row g-4">
+                <div class="col-12 col-lg-6">
+                    <article class="home-audience-card home-audience-card--patients">
+                        <h2 id="patients-title">Pour les patients</h2>
+                        <ul>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Réservez à distance, sans vous déplacer pour rien.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Voyez les places disponibles près de vous.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Annulez avant l'heure de votre rendez-vous.</li>
+                        </ul>
+                        @if (!estPatient)
+                        {
+                            <a class="btn button-green-action" asp-area="Patients" asp-controller="Patients" asp-action="Create">Créer mon dossier</a>
+                        }
+                    </article>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <article class="home-audience-card home-audience-card--clinics">
+                        <h2>Pour les cliniques</h2>
+                        <ul>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Suivez les listes d'attente et les consultations.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Gérez plusieurs cliniques depuis un seul compte.</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Les rendez-vous non utilisés sont annulés à la fermeture.</li>
+                        </ul>
+                        <a class="btn button-white-action" asp-area="Cliniques" asp-controller="Cliniques" asp-action="Create">Inscrire une clinique</a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-mission" aria-labelledby="mission-title">
+        <div class="home-section-container home-mission__inner">
+            <div>
+                <h2 id="mission-title">Un projet à but non lucratif, pensé pour compléter Bonjour-santé.</h2>
+                <p>Inscrivez-vous à distance pour une clinique sans rendez-vous, sans attendre debout dans la salle d'attente.</p>
+            </div>
+            <a class="btn button-white-action" href="#proximite">Commencer</a>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        (() => {
+            const form = document.getElementById("nearby-search");
+            const results = document.getElementById("nearby-results");
+            const input = document.getElementById("postal-code");
+            if (!form || !results || !input) return;
+
+            let latestSearch = 0;
+            form.addEventListener("submit", async event => {
+                event.preventDefault();
+                const searchNumber = ++latestSearch;
+                const submit = form.querySelector("button[type='submit']");
+                const postalCode = input.value.trim();
+                const endpoint = new URL(form.dataset.searchUrl, window.location.origin);
+                endpoint.searchParams.set("codePostal", postalCode);
+                results.setAttribute("aria-busy", "true");
+                if (submit) submit.disabled = true;
+
+                try {
+                    const response = await fetch(endpoint, { headers: { "X-Requested-With": "XMLHttpRequest" } });
+                    if (searchNumber !== latestSearch) return;
+                    if (!response.ok) {
+                        const error = await response.json();
+                        results.replaceChildren();
+                        const message = document.createElement("p");
+                        message.className = "nearby-empty";
+                        message.setAttribute("role", "status");
+                        message.textContent = error.message || "La recherche n'a pas abouti.";
+                        results.append(message);
+                        return;
+                    }
+
+                    results.innerHTML = await response.text();
+                    input.value = postalCode.toUpperCase().replace(/\s+/g, "").replace(/^(.{3})(.*)$/, "$1 $2");
+                } catch {
+                    if (searchNumber === latestSearch) {
+                        results.replaceChildren();
+                        const message = document.createElement("p");
+                        message.className = "nearby-empty";
+                        message.setAttribute("role", "status");
+                        message.textContent = "La recherche est temporairement indisponible. Veuillez réessayer.";
+                        results.append(message);
+                    }
+                } finally {
+                    if (searchNumber === latestSearch) {
+                        results.setAttribute("aria-busy", "false");
+                        if (submit) submit.disabled = false;
+                    }
+                }
+            });
+        })();
+    </script>
+}
+
 @*<section class="section about">
     <div class="container">
         <div class="row align-items-center">
