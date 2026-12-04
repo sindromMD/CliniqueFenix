@@ -498,7 +498,7 @@ namespace Clinique2000_TestsUnitaires
                 // Act & Assert
                 var result = await service.EnregistrerOuModifierPatient(initPatient);
 
-                Assert.ThrowsAsync<Exception>(async () => await service.EnregistrerOuModifierPatient(initPatient));
+                await Assert.ThrowsAsync<Exception>(async () => await service.EnregistrerOuModifierPatient(initPatient));
             }
         }
 

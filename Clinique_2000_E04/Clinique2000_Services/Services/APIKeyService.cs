@@ -59,12 +59,8 @@ namespace Clinique2000_Services.Services
         private string GenerateSecureApiKey()
         {
             // Simple example of API key generation
-            using (var randomNumberGenerator = new RNGCryptoServiceProvider())
-            {
-                var apiKeyBytes = new byte[32]; // 256 bits
-                randomNumberGenerator.GetBytes(apiKeyBytes);
-                return Convert.ToBase64String(apiKeyBytes);
-            }
+            var apiKeyBytes = RandomNumberGenerator.GetBytes(32);
+            return Convert.ToBase64String(apiKeyBytes);
         }
 
 

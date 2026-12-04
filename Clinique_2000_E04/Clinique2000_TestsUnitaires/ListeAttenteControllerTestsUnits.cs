@@ -5,7 +5,6 @@ using Clinique2000_MVC.Controllers;
 using Clinique2000_MVC.Hubs;
 using Clinique2000_Services.IServices;
 using Clinique2000_Utility;
-using Microsoft.AspNet.SignalR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;

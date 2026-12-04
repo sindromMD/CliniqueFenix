@@ -21,7 +21,7 @@
                 <span class="home-eyebrow"><span aria-hidden="true"></span> Cliniques sans rendez-vous · inscription à distance</span>
                 @if (estConnecte && estPatient)
                 {
-                    <h1 id="home-title">Bonjour @Model.Prenom, quelle clinique vous convient aujourd'hui?</h1>
+                    <h1 id="home-title">Bonjour @Model!.Prenom, quelle clinique vous convient aujourd'hui?</h1>
                 }
                 else
                 {
@@ -47,7 +47,7 @@
                     }
                     else
                     {
-                        aRendezVous = Model.Consultations?.Any(consultation =>
+                        aRendezVous = Model?.Consultations?.Any(consultation =>
                             consultation.StatutConsultation == StatutConsultation.EnAttente) == true;
                         if (!aRendezVous)
                         {

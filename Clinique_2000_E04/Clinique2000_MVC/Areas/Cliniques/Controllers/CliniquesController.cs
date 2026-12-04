@@ -58,7 +58,10 @@ namespace Clinique2000_MVC.Areas.Cliniques.Controllers
                 return View(listeCliniqueAdminClinique);
             }
             // Vérifier si l'utilisateur est l'employe d'une clinique 
-            var employe = await _services.employesClinique.VerifierSiUserAuthEstEmploye(userAuth.Email);
+            var userEmail = userAuth.Email;
+            var employe = userEmail is null
+                ? null
+                : await _services.employesClinique.VerifierSiUserAuthEstEmploye(userEmail);
             if (employe != null)
             {
                 // L'utilisateur est l'employe d'une clinique, il ne peut donc voir que la clinique dans laquelle il travaille.
@@ -94,8 +97,17 @@ namespace Clinique2000_MVC.Areas.Cliniques.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            string courrielUserAuth = User.FindFirstValue(ClaimTypes.Email);
+            string? courrielUserAuth = User.FindFirstValue(ClaimTypes.Email);
+            if (string.IsNullOrEmpty(courrielUserAuth))
+            {
+                return Forbid();
+            }
+
             var user = await _userManager.FindByEmailAsync(courrielUserAuth);
+            if (user == null)
+            {
+                return Forbid();
+            }
 
             var cliniqueModel = new CliniqueAdresseVM() 
             { 
@@ -163,6 +175,12 @@ namespace Clinique2000_MVC.Areas.Cliniques.Controllers
                 }
 
                 var adreesseClinique = await _services.adresse.ObtenirParIdAsync(clinique.AdresseID);
+
+                if (adreesseClinique == null)
+                {
+                    TempData[AppConstants.Warning] = "Désolé, mais l'adresse de la clinique n'a pas été trouvée dans notre base de données.";
+                    return View("NotFound");
+                }
 
                 var cliniqueAdresseVM = new CliniqueAdresseVM()
                 {
@@ -296,7 +314,7 @@ namespace Clinique2000_MVC.Areas.Cliniques.Controllers
             IList<ListeAttente> listeAttentePourPatient = await _services.clinique.GetListeAttentePourPatientAsync(clinicId, isOuvert);
 
 
-            string clinicName =_services.clinique.ObtenirParIdAsync(clinicId)?.Result?.NomClinique;
+            string? clinicName =_services.clinique.ObtenirParIdAsync(clinicId)?.Result?.NomClinique;
 
             ViewBag.CliniqueName = clinicName;
 

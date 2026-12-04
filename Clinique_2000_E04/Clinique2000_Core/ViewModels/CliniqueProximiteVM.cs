@@ -18,6 +18,7 @@ namespace Clinique2000_Core.ViewModels
         public int PlacesLibres { get; set; }
         public TimeSpan HeureOuverture { get; set; }
         public TimeSpan HeureFermeture { get; set; }
+        public DateTime DateEffectivite { get; set; }
         public int ListeAttenteID { get; set; }
         public double Latitude { get; set; }
         public double Longitude { get; set; }
