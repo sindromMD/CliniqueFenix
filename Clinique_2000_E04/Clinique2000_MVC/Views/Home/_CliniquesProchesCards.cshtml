@@ -49,13 +49,10 @@ else
                         "DetailsOrdonnes",
                         "ListeAttente",
                         new { area = "Cliniques", id = clinique.ListeAttenteID });
-                    <form class="nearby-result__login" asp-area="Identity" asp-page="/Account/ExternalLogin"
-                          asp-route-returnUrl="@returnUrl" method="post">
-                        <button class="btn button-blue-action button-size-xs nearby-result__button"
-                                type="submit" name="provider" value="Google">
-                            Se connecter pour voir
-                        </button>
-                    </form>
+                    <a class="btn button-blue-action button-size-xs nearby-result__button"
+                       asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl">
+                        Se connecter pour voir
+                    </a>
                 }
             </li>
         }

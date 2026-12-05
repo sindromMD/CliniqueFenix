@@ -33,11 +33,10 @@
                 <div class="home-hero__actions">
                     @if (!estConnecte)
                     {
-                        <form asp-area="Identity" asp-page="/Account/ExternalLogin" asp-route-returnUrl="@Url.Content("~/")" method="post">
-                            <button type="submit" class="btn button-green-action" name="provider" value="Google">
-                                Vous connecter <i class="fa-solid fa-right-to-bracket" style="margin-left: 5px;" aria-hidden="true"></i>
-                            </button>
-                        </form>
+                        <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Content("~/")"
+                           class="btn button-green-action">
+                            Vous connecter <i class="fa-solid fa-right-to-bracket" style="margin-left: 5px;" aria-hidden="true"></i>
+                        </a>
                     }
                     else if (!estPatient)
                     {

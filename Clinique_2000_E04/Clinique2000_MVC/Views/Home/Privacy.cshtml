@@ -1,16 +1,128 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Politique de confidentialité";
 }
-<div class="container">
-    <main role="main" class="pb-3">
-        <div class="container-fluid">
-            <div class="row justify-content-around text-center">
-                <div class="col col-lg-10 col-xl-9">
-        <h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
-</div>
-</div>
-</div>
-    </main>
-</div>
+<main class="container py-5">
+    <article class="mx-auto" style="max-width: 900px">
+        <header class="mb-4">
+            <h1>@ViewData["Title"]</h1>
+            <p class="text-secondary">Dernière mise à jour : 5 décembre 2026</p>
+        </header>
+
+        <section class="mb-4" aria-labelledby="privacy-operator">
+            <h2 id="privacy-operator">Responsable et contact</h2>
+            <p>
+                Clinique2000 est un projet présenté comme étant à but non lucratif. L'entité juridique qui exploite
+                le service doit être confirmée avant publication : <strong>[Nom légal de l'exploitant à confirmer]</strong>.
+                Pour toute question ou demande relative à vos renseignements, écrivez à
+                <a href="mailto:office@clinique.ca">office@clinique.ca</a>. Cette adresse est celle actuellement
+                affichée dans le pied de page et doit être vérifiée avant le déploiement.
+            </p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="privacy-data">
+            <h2 id="privacy-data">Renseignements traités et raisons</h2>
+            <ul>
+                <li>
+                    <strong>Compte et connexion :</strong> adresse courriel, identifiant de compte et informations
+                    de connexion. La connexion Google transmet à l'application les renseignements de profil fournis
+                    par Google pour authentifier le compte.
+                </li>
+                <li>
+                    <strong>Dossier patient :</strong> nom, prénom, genre, date de naissance, âge, code postal,
+                    courriel, téléphone, préférence de notification et numéro d'assurance maladie (NAM).
+                    Des dossiers de personnes à charge peuvent également contenir des renseignements similaires.
+                </li>
+                <li>
+                    <strong>Rendez-vous et renseignements de santé :</strong> heure, clinique, statut du rendez-vous,
+                    ainsi que, lorsque saisis, motif, symptômes, diagnostic, médicaments prescrits, notes et allergies.
+                </li>
+                <li>
+                    <strong>Renseignements de clinique et d'employés :</strong> coordonnées et renseignements
+                    nécessaires à la gestion des cliniques, des listes d'attente et des rendez-vous.
+                </li>
+                <li>
+                    <strong>Avis :</strong> titre, texte, note et date d'une critique associée à une clinique.
+                </li>
+                <li>
+                    <strong>Recherche et données techniques :</strong> un code postal saisi sert à rechercher les
+                    cliniques à proximité; le service utilise des coordonnées associées au code postal enregistré
+                    ou recherché et non la géolocalisation GPS du navigateur. Les événements de connexion et
+                    d'exploitation peuvent être consignés dans les journaux. Les serveurs et fournisseurs techniques
+                    peuvent aussi traiter les données de connexion nécessaires au fonctionnement et à la sécurité.
+                </li>
+            </ul>
+            <p>
+                Ces renseignements servent à créer et sécuriser les comptes, gérer les profils et les personnes à charge,
+                rechercher les cliniques, réserver et administrer les rendez-vous, transmettre les notifications
+                demandées et exploiter le service.
+            </p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="privacy-providers">
+            <h2 id="privacy-providers">Services tiers</h2>
+            <ul>
+                <li><strong>Google :</strong> authentification externe lorsque vous choisissez la connexion Google.</li>
+                <li><strong>Brevo via SMTP :</strong> envoi de courriels de service et de notifications.</li>
+                <li><strong>ClickSend :</strong> envoi de SMS de confirmation ou de rappel selon les préférences configurées.</li>
+                <li>
+                    <strong>OpenStreetMap et Leaflet :</strong> affichage des cartes et des tuiles cartographiques.
+                    Le navigateur contacte OpenStreetMap pour charger la carte; ces requêtes peuvent révéler au
+                    fournisseur l'adresse IP et les tuiles consultées.
+                </li>
+                <li>
+                    <strong>Bibliothèques et CDN :</strong> certaines ressources de présentation et bibliothèques
+                    sont chargées depuis des services tiers, notamment Google Fonts, Font Awesome, Bootstrap,
+                    Leaflet, cdnjs, jsDelivr et unpkg. Le chargement de ces ressources transmet au fournisseur
+                    les données techniques habituelles d'une requête web.
+                </li>
+            </ul>
+            <p>
+                L'application utilise une base de données SQL Server configurée par l'exploitant et possède un
+                mécanisme de sauvegarde. Le fournisseur d'hébergement, la région de stockage et les durées de
+                conservation des sauvegardes ne sont pas précisés dans le dépôt et doivent être confirmés avant publication.
+                Aucun outil d'analytique dédié n'a été identifié dans le code examiné.
+            </p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="privacy-storage">
+            <h2 id="privacy-storage">Conservation et sécurité</h2>
+            <p>
+                Les données de compte et d'activité sont conservées dans la base de données de l'application et
+                peuvent se retrouver dans ses sauvegardes. Aucun calendrier de conservation ou de suppression
+                automatique n'est défini dans le code examiné; l'exploitant doit établir et publier ces durées.
+            </p>
+            <p>
+                L'application redirige les requêtes vers HTTPS et active HSTS en production. ASP.NET Identity
+                protège les mots de passe en les stockant sous forme de hachages plutôt qu'en clair. Ces mesures
+                ne permettent pas, à elles seules, de garantir le chiffrement des sauvegardes ou de la base de
+                données au repos; ces protections dépendent également de l'hébergement et de son exploitation.
+                Les identifiants de services doivent être fournis à la configuration serveur, jamais ajoutés au
+                dépôt ou exposés dans les scripts du navigateur.
+            </p>
+        </section>
+
+        <section class="mb-4" aria-labelledby="privacy-rights">
+            <h2 id="privacy-rights">Vos choix et vos droits</h2>
+            <p>
+                Vous pouvez corriger certains renseignements depuis votre profil patient. Pour demander l'accès,
+                la rectification ou la suppression de vos renseignements, ou retirer un consentement lorsque cela
+                s'applique, contactez le responsable à l'adresse indiquée ci-dessus. L'application ne propose pas
+                actuellement de fonction autonome d'exportation. Une action de suppression de dossier patient existe,
+                mais son périmètre, son accès et son effet sur les comptes associés, rendez-vous, personnes à charge
+                et sauvegardes doivent être confirmés par l'exploitant. Les demandes de suppression complète doivent
+                donc être adressées au responsable. La suppression des sauvegardes peut suivre un délai distinct qui
+                doit être précisé par l'exploitant.
+            </p>
+        </section>
+
+        <section aria-labelledby="privacy-cookies">
+            <h2 id="privacy-cookies">Cookies et préférences</h2>
+            <p>
+                Les cookies d'authentification nécessaires sont utilisés pour maintenir votre session. Le profil
+                patient permet de choisir une préférence de notification. Aucun mécanisme de consentement aux
+                cookies non essentiels n'a été identifié dans le code examiné.
+            </p>
+        </section>
+    </article>
+</main>

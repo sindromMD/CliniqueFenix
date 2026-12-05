@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "À propos";
+}
+
+<main class="container py-5">
+    <article class="mx-auto" style="max-width: 900px">
+        <header class="mb-5">
+            <p class="text-uppercase text-secondary mb-2">Clinique2000</p>
+            <h1>@ViewData["Title"]</h1>
+            <p class="lead">
+                Je poursuis aujourd'hui l'amélioration et le développement de Clinique2000 afin de faire évoluer
+                un outil utile aux patients et aux cliniques.
+            </p>
+            <p class="text-secondary"><strong>Développement actuel :</strong> Culaxiz Alexei</p>
+        </header>
+
+        <section class="mb-5" aria-labelledby="about-purpose">
+            <h2 id="about-purpose">Notre projet</h2>
+            <p>
+                Clinique2000 est un projet à but non lucratif conçu pour compléter Bonjour-santé et faciliter
+                l'inscription à distance dans les cliniques sans rendez-vous. Les patients peuvent rechercher
+                des cliniques à proximité, consulter les disponibilités et gérer leurs rendez-vous; les cliniques
+                peuvent administrer leurs listes d'attente et leurs consultations.
+            </p>
+        </section>
+
+        <section class="mb-5" aria-labelledby="about-contributors">
+            <h2 id="about-contributors">Contributeurs</h2>
+            <p>
+                Les personnes ci-dessous sont identifiées dans l'historique Git des branches disponibles.
+                Le classement utilise le nombre brut de lignes de code ajoutées dans les commits individuels
+                (hors commits de fusion); les alias de compte ont été regroupés. Les migrations générées et les dépendances
+                tierces ont été exclues. Une ligne réécrite peut être comptée plusieurs fois : ces chiffres
+                indiquent une activité historique et non le nombre de lignes encore présentes ou une mesure
+                de propriété.
+            </p>
+            <ol>
+                <li>Alexei Culaxiz — environ 286 350 lignes ajoutées</li>
+                <li>Jordan Couture-Lafranchise — environ 19 244 lignes ajoutées</li>
+                <li>Misleidy Garzon — environ 7 242 lignes ajoutées</li>
+                <li>Hugo — environ 3 693 lignes ajoutées</li>
+                <li>Thi Anh Nguyen — environ 3 201 lignes ajoutées</li>
+                <li>Francois Gervais — environ 1 959 lignes ajoutées</li>
+            </ol>
+            <p class="text-secondary">
+                Les noms et les attributions sont basés sur les identités Git disponibles et doivent être vérifiés
+                par l'équipe avant publication.
+            </p>
+        </section>
+
+        <section class="mb-5" aria-labelledby="about-integrations">
+            <h2 id="about-integrations">Services intégrés</h2>
+            <ul>
+                <li>Google pour la connexion externe.</li>
+                <li>Brevo pour l'envoi de courriels et ClickSend pour les SMS.</li>
+                <li>
+                    OpenStreetMap pour les tuiles cartographiques et Leaflet pour afficher les cartes.
+                    <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">
+                        Crédits OpenStreetMap
+                    </a>.
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="about-open-source">
+            <h2 id="about-open-source">Bibliothèques, icônes, polices et licences</h2>
+            <p>
+                Le site utilise notamment ASP.NET Core et Entity Framework Core, Bootstrap, jQuery,
+                DataTables, Summernote, Toastr, SignalR, Leaflet, Font Awesome, Animate.css, anime.js,
+                jsPDF et html2canvas. Les polices chargées incluent Montserrat, Roboto, Mukta, Jost et Dosis.
+            </p>
+            <p>
+                Les composants distribués localement peuvent inclure leurs fichiers de licence dans
+                <code>wwwroot/lib</code>. D'autres ressources sont chargées depuis des CDN; vérifiez la licence
+                correspondant exactement à chaque version, icône, police ou kit utilisé avant redistribution.
+                Chaque composant demeure soumis à ses propres conditions de licence et d'attribution.
+            </p>
+            <ul>
+                <li><a href="@Url.Content("~/lib/bootstrap/LICENSE")">Licence Bootstrap incluse</a></li>
+                <li><a href="@Url.Content("~/lib/jquery/LICENSE.txt")">Licence jQuery incluse</a></li>
+                <li><a href="@Url.Content("~/lib/jquery-validation/LICENSE.md")">Licence jQuery Validation incluse</a></li>
+                <li><a href="@Url.Content("~/lib/jquery-validation-unobtrusive/LICENSE.txt")">Licence jQuery Validation Unobtrusive incluse</a></li>
+                <li><a href="https://github.com/Leaflet/Leaflet/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Licence Leaflet</a> — vérifier la version utilisée.</li>
+                <li><a href="https://fontawesome.com/license/free" rel="noopener noreferrer" target="_blank">Conditions Font Awesome</a> — vérifier les icônes et le kit déployés.</li>
+                <li><a href="https://developers.google.com/fonts/faq" rel="noopener noreferrer" target="_blank">Informations de licence Google Fonts</a> — vérifier les familles et fichiers utilisés.</li>
+            </ul>
+        </section>
+    </article>
+</main>

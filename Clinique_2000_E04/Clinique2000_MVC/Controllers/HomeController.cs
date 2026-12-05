@@ -116,7 +116,16 @@ namespace Clinique2000_MVC.Controllers
             return Redirect(urlDetails);
         }
 
+        [HttpGet("/privacy", Name = "Privacy")]
+        [HttpGet("/Home/Privacy")]
         public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [HttpGet("/about", Name = "About")]
+        [HttpGet("/Home/About")]
+        public IActionResult About()
         {
             return View();
         }

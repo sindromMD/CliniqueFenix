@@ -101,13 +101,9 @@
 else
 {
     <li class="nav-item mx-2">
-        <form id="external-account" class="d-flex align-items-center" asp-area="Identity"
-              asp-page="/Account/ExternalLogin" asp-route-returnUrl="@Url.Content("~/")" method="post">
-            <button type="submit" class="nav-link custom-nav-link" name="provider" value="Google"
-                    title="Log in using your Google account">
-                Connexion
-                <i class="fa-solid fa-right-to-bracket"></i>
-            </button>
-        </form>
+        <a class="nav-link custom-nav-link" asp-area="Identity" asp-page="/Account/Login">
+            Connexion
+            <i class="fa-solid fa-right-to-bracket"></i>
+        </a>
     </li>
 }
