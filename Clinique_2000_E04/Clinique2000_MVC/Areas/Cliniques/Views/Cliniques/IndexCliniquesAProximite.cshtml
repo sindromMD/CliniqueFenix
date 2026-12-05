@@ -51,6 +51,10 @@
                             <i class="fa-regular fa-clock" aria-hidden="true"></i>
                             @clinique.HeureOuverture.ToString(@"hh\:mm") – @clinique.HeureFermeture.ToString(@"hh\:mm")
                         </p>
+                        <p class="nearby-clinic-meta">
+                            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                            @clinique.DateEffectivite.ToString("dd/MM/yyyy")
+                        </p>
                         <div class="nearby-clinic-actions">
                             @if (clinique.Etat == EtatCliniqueProximite.Complete)
                             {
@@ -65,7 +69,7 @@
                                 </a>
                             }
                             <a asp-area="Cliniques" asp-controller="Cliniques" asp-action="CreateCritique"
-                               asp-route-id="@clinique.CliniqueID" class="btn smBtn button-blue-action">
+                               asp-route-id="@clinique.CliniqueID" class="btn button-blue-action">
                                 Écrire une critique
                             </a>
                         </div>
@@ -78,29 +82,96 @@
     }
 </main>
 
-@if (cliniques.Count > 0)
-{
-    @section Scripts {
-        <script>
-            const clinics = @Html.Raw(JsonSerializer.Serialize(cliniques.Select(clinic => new
-            {
-                name = clinic.Nom,
-                city = clinic.Ville,
-                distance = clinic.DistanceKm,
-                latitude = clinic.Latitude,
-                longitude = clinic.Longitude
-            })));
-            const map = L.map('map').setView([clinics[0].latitude, clinics[0].longitude], 12);
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
-            L.marker([clinics[0].latitudePatient, clinics[0].longitudePatient])
-                .addTo(map)
-                .bindPopup("Votre localisation");
-            clinics.forEach(clinic => {
-                L.marker([clinic.latitude, clinic.longitude]).addTo(map)
-                    .bindPopup(`<strong>${clinic.name}</strong><br>${clinic.city} · ${clinic.distance} km`);
-            });
-        </script>
+<script>
+    const mapData = @Html.Raw(JsonSerializer.Serialize(new
+    {
+        patient = new
+        {
+            latitude = cliniques[0].LatitudePatient,
+            longitude = cliniques[0].LongitudePatient
+        },
+        clinics = cliniques.Select(clinic => new
+        {
+            name = clinic.Nom,
+            city = clinic.Ville,
+            distance = clinic.DistanceKm,
+            latitude = clinic.Latitude,
+            longitude = clinic.Longitude
+        })
+    }));
+
+    const isValidLocation = (latitude, longitude) =>
+        Number.isFinite(latitude) &&
+        Number.isFinite(longitude) &&
+        latitude >= -90 && latitude <= 90 &&
+        longitude >= -180 && longitude <= 180;
+
+    const patientIcon = L.divIcon({
+        className: 'nearby-marker nearby-marker--patient',
+        html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.3 0-6 1.7-6 3.8V20h12v-2.2c0-2.1-2.7-3.8-6-3.8Z"/></svg>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+    });
+
+    const clinicIcon = L.divIcon({
+        className: 'nearby-marker nearby-marker--clinic',
+        html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+    });
+
+    const map = L.map('map');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const points = [];
+
+    if (isValidLocation(mapData.patient.latitude, mapData.patient.longitude)) {
+        const patientPosition = [
+            mapData.patient.latitude,
+            mapData.patient.longitude
+        ];
+
+        L.marker(patientPosition, { icon: patientIcon })
+            .addTo(map)
+            .bindPopup('Votre position enregistrée');
+
+        points.push(patientPosition);
     }
-}
+
+    mapData.clinics.forEach(clinic => {
+        if (!isValidLocation(clinic.latitude, clinic.longitude)) {
+            return;
+        }
+
+        const position = [clinic.latitude, clinic.longitude];
+        const popup = document.createElement('div');
+        const name = document.createElement('strong');
+        const details = document.createElement('div');
+
+        name.textContent = clinic.name;
+        details.textContent =
+            `${clinic.city} · ${Number(clinic.distance).toLocaleString('fr-CA', {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1
+            })} km`;
+
+        popup.append(name, details);
+
+        L.marker(position, { icon: clinicIcon })
+            .addTo(map)
+            .bindPopup(popup);
+
+        points.push(position);
+    });
+
+    if (points.length > 1) {
+        map.fitBounds(L.latLngBounds(points), { padding: [24, 24], maxZoom: 14 });
+    } else if (points.length === 1) {
+        map.setView(points[0], 13);
+    } else {
+        document.getElementById('map').textContent =
+            'Les localisations ne sont pas disponibles.';
+    }
+</script>

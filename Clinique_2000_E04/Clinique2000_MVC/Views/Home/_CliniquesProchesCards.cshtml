@@ -26,7 +26,7 @@ else
             <li class="nearby-result">
                 <div class="nearby-result__details">
                     <strong>@clinique.Nom</strong>
-                    <span>@clinique.Ville · @clinique.HeureOuverture.ToString(@"hh\:mm") – @clinique.HeureFermeture.ToString(@"hh\:mm")</span>
+                    <span>@clinique.Ville · @clinique.DateEffectivite.ToString("dd/MM/yy") · @clinique.HeureOuverture.ToString(@"hh\:mm") – @clinique.HeureFermeture.ToString(@"hh\:mm")</span>
                 </div>
                 <span class="nearby-status @classeEtat">@etat</span>
                 @if (clinique.Etat == EtatCliniqueProximite.Complete)

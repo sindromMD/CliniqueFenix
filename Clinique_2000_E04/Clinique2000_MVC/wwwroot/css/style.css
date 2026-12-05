@@ -3950,6 +3950,30 @@ html {
   color: #495057;
   font-size: 0.9rem;
 }
+.nearby-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+}
+
+.nearby-marker svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.nearby-marker--patient {
+  color: #fff;
+  background: #2563eb;
+}
+
+.nearby-marker--clinic {
+  color: #fff;
+  background: #15803d;
+}
 
 .home-steps,
 .home-audiences {
