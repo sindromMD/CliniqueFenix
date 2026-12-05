@@ -355,29 +355,64 @@ namespace Clinique2000_Services.Services
             var resultats = new List<CliniqueProximiteVM>();
             foreach (var liste in listes)
             {
-                var maintenantLocale = CliniqueTimeZone.ConvertUtcToLocal(maintenantUtc, liste.FuseauHoraire);
+ /*               var maintenantLocale = CliniqueTimeZone.ConvertUtcToLocal(maintenantUtc, liste.FuseauHoraire);
                 if (liste.DateEffectivite.Date != maintenantLocale.Date ||
                     maintenantLocale.TimeOfDay >= liste.HeureFermeture)
                 {
                     continue;
+                }*/
+                var maintenantLocale = CliniqueTimeZone.ConvertUtcToLocal(maintenantUtc, liste.FuseauHoraire);
+                var dateListe = liste.DateEffectivite.Date;
+                var dateLocale = maintenantLocale.Date;
+
+                // Keep only today and tomorrow in the clinic's local date
+                if (dateListe < dateLocale || dateListe > dateLocale.AddDays(1))
+                {
+                    continue;
                 }
 
+                var estAujourdHui = dateListe == dateLocale;
+
                 EtatCliniqueProximite etat;
-                if (maintenantLocale.TimeOfDay < liste.HeureOuverture)
+                if (!estAujourdHui)
                 {
-                    etat = EtatCliniqueProximite.OuvreBientot;
-                }
-                else if (liste.IsOuverte && liste.PlacesLibres > 0)
-                {
-                    etat = EtatCliniqueProximite.PlacesDisponibles;
-                }
-                else if (liste.PlacesLibres == 0)
-                {
-                    etat = EtatCliniqueProximite.Complete;
+                    // For tomorrow's waitlist
+                    if (liste.IsOuverte && liste.PlacesLibres > 0)
+                    {
+                        etat = EtatCliniqueProximite.PlacesDisponibles;
+                    }
+                    else if (liste.PlacesLibres == 0)
+                    {
+                        etat = EtatCliniqueProximite.Complete;
+                    }
+                    else
+                    {
+                        continue;
+                    }
                 }
                 else
                 {
-                    continue;
+                    // For today's waitlist
+                    if (maintenantLocale.TimeOfDay < liste.HeureOuverture)
+                    {
+                        etat = EtatCliniqueProximite.OuvreBientot;
+                    }
+                    else if (maintenantLocale.TimeOfDay >= liste.HeureFermeture)
+                    {
+                        continue;
+                    }
+                    else if (liste.IsOuverte && liste.PlacesLibres > 0)
+                    {
+                        etat = EtatCliniqueProximite.PlacesDisponibles;
+                    }
+                    else if (liste.PlacesLibres == 0)
+                    {
+                        etat = EtatCliniqueProximite.Complete;
+                    }
+                    else
+                    {
+                        continue;
+                    }
                 }
 
                 resultats.Add(new CliniqueProximiteVM
@@ -395,6 +430,7 @@ namespace Clinique2000_Services.Services
                     PlacesLibres = liste.PlacesLibres,
                     HeureOuverture = liste.HeureOuverture,
                     HeureFermeture = liste.HeureFermeture,
+                    DateEffectivite = liste.DateEffectivite,
                     ListeAttenteID = liste.ListeAttenteID,
                     Latitude = liste.LatitudeClinique,
                     Longitude = liste.LongitudeClinique,
@@ -403,11 +439,18 @@ namespace Clinique2000_Services.Services
                 });
             }
 
+            // Prioritize closest clinics across today and tomorrow, then earlier date & better status
             return resultats
-                .OrderBy(resultat => resultat.Etat)
-                .ThenBy(resultat => resultat.DistanceKm)
-                .Take(max)
-                .ToList();
+            .GroupBy(r => r.CliniqueID)
+            .Select(g => g
+                // Prefer today over tomorrow, then better status, then closer (same distance within group)
+                .OrderBy(r => r.DateEffectivite.Date)
+                .ThenBy(r => r.Etat)
+                .First())
+            .OrderBy(r => r.DistanceKm)
+            .ThenBy(r => r.Etat)
+            .Take(max)
+            .ToList();
         }
 
 
