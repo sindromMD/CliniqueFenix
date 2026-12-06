@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
-using Newtonsoft.Json;
 using System.Net.Http;
 using System.Security.Claims;
 
@@ -46,24 +45,14 @@ namespace Clinique2000_Services.Services
 
             if (result?.Succeeded ?? false)
             {
-                var claims = result.Principal.Identities.FirstOrDefault()?.Claims?.Select(claim => new
-                {
-                    claim.Issuer,
-                    claim.OriginalIssuer,
-                    claim.Type,
-                    claim.Value
-                });
-                //var emailClaim = result.Principal.FindFirst(ClaimTypes.Email)?.Value;
-                //string courriel = claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Email)?.Value;
                 string courriel = await GetUserEmailAsync();
 
-                _logger.LogInformation($"User authenticated successfully. Claims: {JsonConvert.SerializeObject(claims)}");
+                _logger.LogInformation("User authenticated successfully with Google.");
 
                 if (!string.IsNullOrEmpty(courriel))
                 {
                     var patientExists = await _patientService.VerifierExistencePatientParNomAsync(courriel);
 
-                    _logger.LogInformation($"User authenticated successfully with email: {courriel}. Patient exists : {patientExists}");
                     if (!patientExists)
                         return new RedirectToActionResult("Create", "Patients", null);
                 }

@@ -1,0 +1,2349 @@
+{
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-04T07:33:41.9146621Z",
+  "analysisEndTime": "2026-12-04T07:33:54.1568382Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 6,
+      "issues": 9,
+      "incidents": 86,
+      "effort": 86
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 17,
+        "Optional": 16,
+        "Potential": 53,
+        "Information": 0
+      },
+      "category": {
+        "NuGet": 67,
+        "Project": 6,
+        "Api": 13
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "Clinique2000_Core\\Clinique2000_Core.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 4,
+      "properties": {
+        "appName": "Clinique2000_Core",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net6.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 27,
+        "numberOfCodeFiles": 27,
+        "linesTotal": 1073,
+        "linesOfCode": 1073,
+        "totalApiScanned": 1284,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "85d19427-22a6-47d4-8592-45d1605eb5b6",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Core\\Clinique2000_Core.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+              "protected": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Core\\Clinique2000_Core.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "label": "Microsoft.AspNetCore.Authentication.Google 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b0a43254-7a4d-4e44-b200-5b6312d201b4",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Core\\Clinique2000_Core.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+              "protected": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Core\\Clinique2000_Core.csproj",
+            "snippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "protectedSnippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "label": "Newtonsoft.Json 13.0.3",
+            "properties": {
+              "PackageId": "Newtonsoft.Json",
+              "PackageVersion": "13.0.3",
+              "PackageNewVersion": "13.0.4",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b19524cb-61bb-48d4-92bc-6c01df87f60a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Core\\Clinique2000_Core.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.Encodings.Web, 4.5.1\n\nRecommendation:\n\nRemove System.Text.Encodings.Web, and replace with new package System.Text.Encodings.Web 10.0.15",
+              "protected": "System.Text.Encodings.Web, 4.5.1\n\nRecommendation:\n\nRemove System.Text.Encodings.Web, and replace with new package System.Text.Encodings.Web 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Core\\Clinique2000_Core.csproj",
+            "snippet": "System.Text.Encodings.Web, 4.5.1\n\nRecommendation:\n\nRemove System.Text.Encodings.Web, and replace with new package System.Text.Encodings.Web 10.0.15",
+            "protectedSnippet": "System.Text.Encodings.Web, 4.5.1\n\nRecommendation:\n\nRemove System.Text.Encodings.Web, and replace with new package System.Text.Encodings.Web 10.0.15",
+            "label": "System.Text.Encodings.Web 4.5.1",
+            "properties": {
+              "PackageId": "System.Text.Encodings.Web",
+              "PackageVersion": "4.5.1",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0acf2d82-faba-4183-9d58-0972441805f9",
+          "ruleId": "Project.0002",
+          "projectPath": "Clinique2000_Core\\Clinique2000_Core.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net6.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net6.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Core\\Clinique2000_Core.csproj",
+            "snippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net6.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+      "startingProject": true,
+      "issues": 6,
+      "storyPoints": 24,
+      "properties": {
+        "appName": "Clinique2000_DataAccess",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net6.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 9,
+        "numberOfCodeFiles": 9,
+        "linesTotal": 9968,
+        "linesOfCode": 9968,
+        "totalApiScanned": 16436,
+        "minLinesOfCodeToChange": 3,
+        "maxLinesOfCodeToChange": 3
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "abf520e2-7af8-46fa-96e4-6a2e83f20db5",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+              "protected": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "label": "Microsoft.AspNetCore.Authentication.Google 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0063ad30-a037-4dce-b38c-eb0a4cece7b8",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.AspNetCore.Identity.EntityFrameworkCore 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "f3afa915-5b9d-42b1-a6d6-4b398e868bcd",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3",
+              "protected": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3",
+            "protectedSnippet": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3",
+            "label": "Microsoft.DotNet.Scaffolding.Shared 6.0.16",
+            "properties": {
+              "PackageId": "Microsoft.DotNet.Scaffolding.Shared",
+              "PackageVersion": "6.0.16",
+              "PackageNewVersion": "10.0.3",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "358dcac1-aaef-4a69-9b33-c2ec5c2217c5",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "5920b876-b81c-4791-98b6-655097bbb533",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Abstractions 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Abstractions",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "dfd5fa0c-5a46-4c19-a379-7561883cd08f",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Design 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "6d91c5f7-0f6e-440f-83de-b8f1304f2e2a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.InMemory, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.InMemory, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.InMemory, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.InMemory, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.InMemory, and replace with new package Microsoft.EntityFrameworkCore.InMemory 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.InMemory 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.InMemory",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "116fc63e-2435-4fe1-a272-e9d28c6de42a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.SqlServer 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.SqlServer",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "56f79149-be32-4c1f-81ce-299cccea9188",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Tools 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "6a8ac3d6-986c-4d21-9fa5-cdbb0e0df49c",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+              "protected": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+            "label": "Microsoft.Extensions.Caching.Memory 11.0.0-rc.3.26522.148",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Caching.Memory",
+              "PackageVersion": "11.0.0-rc.3.26522.148",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "6f6cdd60-cef5-492d-9082-a75b9c64e8e7",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3",
+              "protected": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3",
+            "protectedSnippet": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3",
+            "label": "Microsoft.VisualStudio.Web.CodeGeneration.Design 6.0.16",
+            "properties": {
+              "PackageId": "Microsoft.VisualStudio.Web.CodeGeneration.Design",
+              "PackageVersion": "6.0.16",
+              "PackageNewVersion": "10.0.3",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "bc78f708-a7f1-4d1b-bc8e-6389321b83e1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+              "protected": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "protectedSnippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "label": "Newtonsoft.Json 13.0.3",
+            "properties": {
+              "PackageId": "Newtonsoft.Json",
+              "PackageVersion": "13.0.3",
+              "PackageNewVersion": "13.0.4",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "d8ced93e-cc6e-4f11-83db-b250a33a0388",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Formats.Asn1, 6.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+              "protected": "System.Formats.Asn1, 6.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "System.Formats.Asn1, 6.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+            "protectedSnippet": "System.Formats.Asn1, 6.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+            "label": "System.Formats.Asn1 6.0.1",
+            "properties": {
+              "PackageId": "System.Formats.Asn1",
+              "PackageVersion": "6.0.1",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "17dec1c9-7701-4d63-a170-7646f6cdad97",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Net.Http 4.3.4",
+            "properties": {
+              "PackageId": "System.Net.Http",
+              "PackageVersion": "4.3.4",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "115cf3b5-96c3-40de-af45-07f7cac8e6da",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+              "protected": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+            "protectedSnippet": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+            "label": "System.Text.Json 11.0.0-rc.3.26522.148",
+            "properties": {
+              "PackageId": "System.Text.Json",
+              "PackageVersion": "11.0.0-rc.3.26522.148",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "f99a93fb-f579-4eae-9558-fe7ec77eee48",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Text.RegularExpressions 4.3.1",
+            "properties": {
+              "PackageId": "System.Text.RegularExpressions",
+              "PackageVersion": "4.3.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "f1672dbe-3189-42a2-b120-96099bbf6eb4",
+          "ruleId": "NuGet.0004",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+              "protected": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+            "protectedSnippet": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+            "label": "MessagePack 2.5.187",
+            "properties": {
+              "PackageId": "MessagePack",
+              "PackageVersion": "2.5.187",
+              "PackageNewVersion": "3.1.12",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c89e2404-bec5-41a0-8adc-5b18336c552f",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+              "protected": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+            "protectedSnippet": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+            "label": "Microsoft.Data.SqlClient 2.1.7",
+            "properties": {
+              "PackageId": "Microsoft.Data.SqlClient",
+              "PackageVersion": "2.1.7",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "7c1f79ca-154f-4f41-856c-c5db0c2c696e",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+              "protected": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+            "protectedSnippet": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+            "label": "Microsoft.IdentityModel.JsonWebTokens 6.34.0",
+            "properties": {
+              "PackageId": "Microsoft.IdentityModel.JsonWebTokens",
+              "PackageVersion": "6.34.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "e49f998d-b767-4016-8c56-d9300d2a0672",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+              "protected": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+            "protectedSnippet": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+            "label": "System.IdentityModel.Tokens.Jwt 6.34.0",
+            "properties": {
+              "PackageId": "System.IdentityModel.Tokens.Jwt",
+              "PackageVersion": "6.34.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "45bdf140-b8fb-4062-aabe-df87a431fe5e",
+          "ruleId": "Project.0002",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net6.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net6.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+            "snippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net6.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "3769134e-bfb2-44a1-a5ae-4b7f50a40c04",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": ": base(options)",
+              "protected": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Data\\CliniqueDbContext.cs",
+            "snippet": ": base(options)",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "label": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "2279"
+            },
+            "line": 35,
+            "column": 78
+          }
+        },
+        {
+          "incidentId": "6304ed00-a98b-4327-938e-2bc20b21ed16",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": ": base(options)",
+              "protected": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Data\\CliniqueDbContext.cs",
+            "snippet": ": base(options)",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "label": "M:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "2279"
+            },
+            "line": 35,
+            "column": 78
+          }
+        },
+        {
+          "incidentId": "a6cbdb25-fd58-49d5-8c84-0d1cd0dcef19",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "Clinique2000_DataAccess\\Clinique2000_DataAccess.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "IdentityDbContext",
+              "protected": "T:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext"
+            },
+            "kind": "File",
+            "path": "Clinique2000_DataAccess\\Data\\CliniqueDbContext.cs",
+            "snippet": "IdentityDbContext",
+            "protectedSnippet": "T:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext",
+            "label": "T:Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "2279"
+            },
+            "line": 13,
+            "column": 37
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+      "startingProject": true,
+      "issues": 8,
+      "storyPoints": 36,
+      "properties": {
+        "appName": "Clinique2000_MVC",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net6.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 140,
+        "numberOfCodeFiles": 102,
+        "linesTotal": 133755,
+        "linesOfCode": 11752,
+        "totalApiScanned": 4242,
+        "minLinesOfCodeToChange": 7,
+        "maxLinesOfCodeToChange": 7
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "94089cbd-fbe2-4262-96cb-4160e5becceb",
+          "ruleId": "NuGet.0001",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNet.SignalR, 2.4.3\n\nRecommendation:\n\nMicrosoft.AspNet.SignalR, 2.3.0",
+              "protected": "Microsoft.AspNet.SignalR, 2.4.3\n\nRecommendation:\n\nMicrosoft.AspNet.SignalR, 2.3.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.AspNet.SignalR, 2.4.3\n\nRecommendation:\n\nMicrosoft.AspNet.SignalR, 2.3.0",
+            "protectedSnippet": "Microsoft.AspNet.SignalR, 2.4.3\n\nRecommendation:\n\nMicrosoft.AspNet.SignalR, 2.3.0",
+            "label": "Microsoft.AspNet.SignalR 2.4.3",
+            "properties": {
+              "PackageId": "Microsoft.AspNet.SignalR",
+              "PackageVersion": "2.4.3",
+              "PackageNewVersion": "2.3.0",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "f8098daf-6e15-4b4b-aae9-850e68ce9a33",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+              "protected": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "label": "Microsoft.AspNetCore.Authentication.Google 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "2ceadbc2-bd17-41f0-9bb2-46a46f91f846",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Http, 2.1.22\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "Microsoft.AspNetCore.Http, 2.1.22\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.AspNetCore.Http, 2.1.22\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "Microsoft.AspNetCore.Http, 2.1.22\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "Microsoft.AspNetCore.Http 2.1.22",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Http",
+              "PackageVersion": "2.1.22",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0926044f-f5e5-4f0c-b765-5897102890e2",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.EntityFrameworkCore, and replace with new package Microsoft.AspNetCore.Identity.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.AspNetCore.Identity.EntityFrameworkCore 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "78a71038-4abf-46d7-ade0-1ad3ef92f3d9",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Identity.UI, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 10.0.15",
+              "protected": "Microsoft.AspNetCore.Identity.UI, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.AspNetCore.Identity.UI, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Identity.UI, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Identity.UI, and replace with new package Microsoft.AspNetCore.Identity.UI 10.0.15",
+            "label": "Microsoft.AspNetCore.Identity.UI 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.UI",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b6d97096-0d1c-4d78-95f9-626029a7e61f",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Mvc.Core, 2.1.34\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "Microsoft.AspNetCore.Mvc.Core, 2.1.34\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.AspNetCore.Mvc.Core, 2.1.34\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "Microsoft.AspNetCore.Mvc.Core, 2.1.34\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "Microsoft.AspNetCore.Mvc.Core 2.1.34",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Mvc.Core",
+              "PackageVersion": "2.1.34",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "3928ec58-3a2e-473f-9545-b5104bfb6445",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3",
+              "protected": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3",
+            "protectedSnippet": "Microsoft.DotNet.Scaffolding.Shared, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.DotNet.Scaffolding.Shared, and replace with new package Microsoft.DotNet.Scaffolding.Shared 10.0.3",
+            "label": "Microsoft.DotNet.Scaffolding.Shared 6.0.16",
+            "properties": {
+              "PackageId": "Microsoft.DotNet.Scaffolding.Shared",
+              "PackageVersion": "6.0.16",
+              "PackageNewVersion": "10.0.3",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "7d03219b-f386-41f5-91af-7e1b10537a2d",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore, and replace with new package Microsoft.EntityFrameworkCore 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "50896e3f-4fd8-4f5c-a41b-87e49f8f1bdc",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Abstractions, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Abstractions, and replace with new package Microsoft.EntityFrameworkCore.Abstractions 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Abstractions 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Abstractions",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "79a915bd-d1d0-42c1-94b3-980da917b5f9",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Design 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "28897440-d928-4b96-9215-23bfc82578ac",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Proxies, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Proxies, and replace with new package Microsoft.EntityFrameworkCore.Proxies 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Proxies, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Proxies, and replace with new package Microsoft.EntityFrameworkCore.Proxies 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Proxies, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Proxies, and replace with new package Microsoft.EntityFrameworkCore.Proxies 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Proxies, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Proxies, and replace with new package Microsoft.EntityFrameworkCore.Proxies 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Proxies 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Proxies",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "1e7a6ed9-b20b-4a2d-8fd9-483933dd92d2",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.SqlServer, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.SqlServer, and replace with new package Microsoft.EntityFrameworkCore.SqlServer 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.SqlServer 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.SqlServer",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "5c07cc67-08b5-4a13-8623-cd4f625546c2",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.15",
+            "label": "Microsoft.EntityFrameworkCore.Tools 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8a4d3bf8-40e7-4170-863f-531718ae3158",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+              "protected": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+            "label": "Microsoft.Extensions.Caching.Memory 11.0.0-rc.3.26522.148",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Caching.Memory",
+              "PackageVersion": "11.0.0-rc.3.26522.148",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "0dd79903-bfb6-47de-a069-f63fa026ccc5",
+          "ruleId": "NuGet.0001",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found",
+              "protected": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found",
+            "protectedSnippet": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found",
+            "label": "Microsoft.Owin 4.1.1",
+            "properties": {
+              "PackageId": "Microsoft.Owin",
+              "PackageVersion": "4.1.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "2f071f9c-d4bb-4341-a3ee-8cd98e867493",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3",
+              "protected": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3",
+            "protectedSnippet": "Microsoft.VisualStudio.Web.CodeGeneration.Design, 6.0.16\n\nRecommendation:\n\nRemove Microsoft.VisualStudio.Web.CodeGeneration.Design, and replace with new package Microsoft.VisualStudio.Web.CodeGeneration.Design 10.0.3",
+            "label": "Microsoft.VisualStudio.Web.CodeGeneration.Design 6.0.16",
+            "properties": {
+              "PackageId": "Microsoft.VisualStudio.Web.CodeGeneration.Design",
+              "PackageVersion": "6.0.16",
+              "PackageNewVersion": "10.0.3",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c5bd6335-2498-42ad-8bf9-cfff5e372635",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+              "protected": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "protectedSnippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "label": "Newtonsoft.Json 13.0.3",
+            "properties": {
+              "PackageId": "Newtonsoft.Json",
+              "PackageVersion": "13.0.3",
+              "PackageNewVersion": "13.0.4",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c30e1575-427d-4a6c-a6eb-9185fc9fc99a",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+              "protected": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+            "protectedSnippet": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+            "label": "System.Formats.Asn1 8.0.1",
+            "properties": {
+              "PackageId": "System.Formats.Asn1",
+              "PackageVersion": "8.0.1",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "1d8d43b4-fbb6-4bb4-a268-a5a3b2107c8d",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Net.Http 4.3.4",
+            "properties": {
+              "PackageId": "System.Net.Http",
+              "PackageVersion": "4.3.4",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ce5751aa-9558-494c-8ac6-176109e42aff",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+              "protected": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+            "protectedSnippet": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+            "label": "System.Text.Json 11.0.0-rc.3.26522.148",
+            "properties": {
+              "PackageId": "System.Text.Json",
+              "PackageVersion": "11.0.0-rc.3.26522.148",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "f73afec9-abd8-4696-98d0-7557c32c786f",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Text.RegularExpressions 4.3.1",
+            "properties": {
+              "PackageId": "System.Text.RegularExpressions",
+              "PackageVersion": "4.3.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "9c5e05ee-a942-4dc7-8b78-e97165f6a63d",
+          "ruleId": "NuGet.0004",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "jQuery, 1.9.0\n\nRecommendation:\n\njQuery, 3.7.1",
+              "protected": "jQuery, 1.9.0\n\nRecommendation:\n\njQuery, 3.7.1"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "jQuery, 1.9.0\n\nRecommendation:\n\njQuery, 3.7.1",
+            "protectedSnippet": "jQuery, 1.9.0\n\nRecommendation:\n\njQuery, 3.7.1",
+            "label": "jQuery 1.9.0",
+            "properties": {
+              "PackageId": "jQuery",
+              "PackageVersion": "1.9.0",
+              "PackageNewVersion": "3.7.1",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "1790303a-3211-4773-9734-cb7050eb416a",
+          "ruleId": "NuGet.0004",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+              "protected": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+            "protectedSnippet": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+            "label": "MessagePack 2.5.187",
+            "properties": {
+              "PackageId": "MessagePack",
+              "PackageVersion": "2.5.187",
+              "PackageNewVersion": "3.1.12",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ba131b95-a55a-42ac-a6be-b32977d22620",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+              "protected": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+            "protectedSnippet": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+            "label": "Microsoft.Data.SqlClient 2.1.7",
+            "properties": {
+              "PackageId": "Microsoft.Data.SqlClient",
+              "PackageVersion": "2.1.7",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "1ea38ab8-9d68-47dc-81f5-e1adb170dc6b",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+              "protected": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+            "protectedSnippet": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+            "label": "Microsoft.IdentityModel.JsonWebTokens 6.34.0",
+            "properties": {
+              "PackageId": "Microsoft.IdentityModel.JsonWebTokens",
+              "PackageVersion": "6.34.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "694c45b8-49f0-4bae-9d17-644f4db1e777",
+          "ruleId": "NuGet.0004",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found",
+              "protected": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found",
+            "protectedSnippet": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nNo supported version found",
+            "label": "Microsoft.Owin 4.1.1",
+            "properties": {
+              "PackageId": "Microsoft.Owin",
+              "PackageVersion": "4.1.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b00dac7b-7def-46aa-8fce-032108c612c5",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nThis package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from dotnet/core/issues/10347",
+              "protected": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nThis package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from dotnet/core/issues/10347"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nThis package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from dotnet/core/issues/10347",
+            "protectedSnippet": "Microsoft.Owin, 4.1.1\n\nRecommendation:\n\nThis package has been deprecated as part of the .NET Package Deprecation effort. You can learn more about it from dotnet/core/issues/10347",
+            "label": "Microsoft.Owin 4.1.1",
+            "properties": {
+              "PackageId": "Microsoft.Owin",
+              "PackageVersion": "4.1.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "1787e4a0-a4e7-4ed7-8312-ca8a0e12dfaf",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+              "protected": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+            "protectedSnippet": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+            "label": "System.IdentityModel.Tokens.Jwt 6.34.0",
+            "properties": {
+              "PackageId": "System.IdentityModel.Tokens.Jwt",
+              "PackageVersion": "6.34.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "b4945f50-30d0-4653-9500-0d64b3f6f0fd",
+          "ruleId": "Project.0002",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net6.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net6.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+            "snippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net6.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "c1c79721-858c-4cc5-81e8-e7cced2d9213",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: Exception diagnostics are suppressed when IExceptionHandler.TryHandleAsync returns true ",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "app.UseExceptionHandler(\u0022Area/Home/Error\u0022);",
+              "protected": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "app.UseExceptionHandler(\u0022Area/Home/Error\u0022);",
+            "protectedSnippet": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)",
+            "label": "M:Microsoft.AspNetCore.Builder.ExceptionHandlerExtensions.UseExceptionHandler(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String)",
+            "properties": {
+              "CharCount": "5941"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/aspnet-core/10/exception-handler-diagnostics-suppressed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 132,
+            "column": 4
+          }
+        },
+        {
+          "incidentId": "41e0e3c2-2015-4470-8896-2a05aae25ea8",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.Google, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.Google, 8.0.6",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication().AddGoogle(googleOptions =\u003E\r\n{\r\n    googleOptions.ClientId = builder.Configuration.GetSection(\u0022GoogleKeys:ClientId\u0022).Value;\r\n    googleOptions.ClientSecret = builder.Configuration.GetSection(\u0022GoogleKeys:ClientSecret\u0022).Value;\r\n});",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.GoogleExtensions"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication().AddGoogle(googleOptions =\u003E\r\n{\r\n    googleOptions.ClientId = builder.Configuration.GetSection(\u0022GoogleKeys:ClientId\u0022).Value;\r\n    googleOptions.ClientSecret = builder.Configuration.GetSection(\u0022GoogleKeys:ClientSecret\u0022).Value;\r\n});",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.GoogleExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.GoogleExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "5941"
+            },
+            "line": 37,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "ced15fc6-4ef6-488a-9ae1-a2dbf8fb6e09",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.Google, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.Google, 8.0.6",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication().AddGoogle(googleOptions =\u003E\r\n{\r\n    googleOptions.ClientId = builder.Configuration.GetSection(\u0022GoogleKeys:ClientId\u0022).Value;\r\n    googleOptions.ClientSecret = builder.Configuration.GetSection(\u0022GoogleKeys:ClientSecret\u0022).Value;\r\n});",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.GoogleExtensions.AddGoogle(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.Google.GoogleOptions})"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication().AddGoogle(googleOptions =\u003E\r\n{\r\n    googleOptions.ClientId = builder.Configuration.GetSection(\u0022GoogleKeys:ClientId\u0022).Value;\r\n    googleOptions.ClientSecret = builder.Configuration.GetSection(\u0022GoogleKeys:ClientSecret\u0022).Value;\r\n});",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.GoogleExtensions.AddGoogle(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.Google.GoogleOptions})",
+            "label": "M:Microsoft.Extensions.DependencyInjection.GoogleExtensions.AddGoogle(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.Google.GoogleOptions})",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "5941"
+            },
+            "line": 37,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "9d446c3e-6d58-4125-a00c-41b8b9caf4cd",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.UI, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.UI, 8.0.6",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.UI",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "5941"
+            },
+            "line": 33,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "d9982ef9-86eb-4e7b-afbf-eea9521ec125",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.UI, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.UI, 8.0.6",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions.AddDefaultIdentity\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Identity.IdentityOptions})"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions.AddDefaultIdentity\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Identity.IdentityOptions})",
+            "label": "M:Microsoft.Extensions.DependencyInjection.IdentityServiceCollectionUIExtensions.AddDefaultIdentity\u0060\u00601(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Identity.IdentityOptions})",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.UI",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "5941"
+            },
+            "line": 33,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "ff9222de-2124-434b-8a9a-207b271b60eb",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "5941"
+            },
+            "line": 33,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "127ac6d6-4383-41af-b392-e9d5a89dd874",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6. Add package reference to Microsoft.AspNetCore.Identity.EntityFrameworkCore, 8.0.6",
+          "projectPath": "Clinique2000_MVC\\Clinique2000_MVC.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores\u0060\u00601(Microsoft.AspNetCore.Identity.IdentityBuilder)"
+            },
+            "kind": "File",
+            "path": "Clinique2000_MVC\\Program.cs",
+            "snippet": "builder.Services.AddDefaultIdentity\u003CIdentityUser\u003E(options =\u003E options.SignIn.RequireConfirmedAccount = false)\r\n    .AddRoles\u003CIdentityRole\u003E()\r\n    .AddEntityFrameworkStores\u003CCliniqueDbContext\u003E();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores\u0060\u00601(Microsoft.AspNetCore.Identity.IdentityBuilder)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.IdentityEntityFrameworkBuilderExtensions.AddEntityFrameworkStores\u0060\u00601(Microsoft.AspNetCore.Identity.IdentityBuilder)",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "5941"
+            },
+            "line": 33,
+            "column": 0
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+      "startingProject": true,
+      "issues": 7,
+      "storyPoints": 17,
+      "properties": {
+        "appName": "Clinique2000_Services",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net6.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 43,
+        "numberOfCodeFiles": 43,
+        "linesTotal": 4423,
+        "linesOfCode": 4423,
+        "totalApiScanned": 3704,
+        "minLinesOfCodeToChange": 3,
+        "maxLinesOfCodeToChange": 3
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "d0525a68-988c-4822-8fad-023dcabe281e",
+          "ruleId": "NuGet.0001",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "ClickSendV3API, 5.0.72\n\nRecommendation:\n\nClickSendV3API, 5.0.85",
+              "protected": "ClickSendV3API, 5.0.72\n\nRecommendation:\n\nClickSendV3API, 5.0.85"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "ClickSendV3API, 5.0.72\n\nRecommendation:\n\nClickSendV3API, 5.0.85",
+            "protectedSnippet": "ClickSendV3API, 5.0.72\n\nRecommendation:\n\nClickSendV3API, 5.0.85",
+            "label": "ClickSendV3API 5.0.72",
+            "properties": {
+              "PackageId": "ClickSendV3API",
+              "PackageVersion": "5.0.72",
+              "PackageNewVersion": "5.0.85",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "2b328aee-0702-40ea-9e82-0b381e0818d8",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+              "protected": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "label": "Microsoft.AspNetCore.Authentication.Google 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "d4284cd2-a23d-4912-ba8c-e87d562bd37c",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+              "protected": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Caching.Memory, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove Microsoft.Extensions.Caching.Memory, and replace with new package Microsoft.Extensions.Caching.Memory 10.0.15",
+            "label": "Microsoft.Extensions.Caching.Memory 11.0.0-rc.3.26522.148",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Caching.Memory",
+              "PackageVersion": "11.0.0-rc.3.26522.148",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "5e808247-0a64-41d0-a974-e25ff7b52b0e",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Extensions.Hosting, 6.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting, and replace with new package Microsoft.Extensions.Hosting 10.0.15",
+              "protected": "Microsoft.Extensions.Hosting, 6.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting, and replace with new package Microsoft.Extensions.Hosting 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Microsoft.Extensions.Hosting, 6.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting, and replace with new package Microsoft.Extensions.Hosting 10.0.15",
+            "protectedSnippet": "Microsoft.Extensions.Hosting, 6.0.1\n\nRecommendation:\n\nRemove Microsoft.Extensions.Hosting, and replace with new package Microsoft.Extensions.Hosting 10.0.15",
+            "label": "Microsoft.Extensions.Hosting 6.0.1",
+            "properties": {
+              "PackageId": "Microsoft.Extensions.Hosting",
+              "PackageVersion": "6.0.1",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "6c4d3bfb-62e4-4442-9dc9-38ec40e7a283",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+              "protected": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "protectedSnippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "label": "Newtonsoft.Json 13.0.3",
+            "properties": {
+              "PackageId": "Newtonsoft.Json",
+              "PackageVersion": "13.0.3",
+              "PackageNewVersion": "13.0.4",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ab130d96-0169-42fb-92e8-2d440765d44d",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+              "protected": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+            "protectedSnippet": "System.Formats.Asn1, 8.0.1\n\nRecommendation:\n\nRemove System.Formats.Asn1, and replace with new package System.Formats.Asn1 10.0.15",
+            "label": "System.Formats.Asn1 8.0.1",
+            "properties": {
+              "PackageId": "System.Formats.Asn1",
+              "PackageVersion": "8.0.1",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "50ed4c67-800a-4e13-8fcf-06386acfdd73",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Net.Http, 4.3.4\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Net.Http 4.3.4",
+            "properties": {
+              "PackageId": "System.Net.Http",
+              "PackageVersion": "4.3.4",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "4b63e31f-7412-4cd6-b750-4aa71cdafbf1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+              "protected": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+            "protectedSnippet": "System.Text.Json, 11.0.0-rc.3.26522.148\n\nRecommendation:\n\nRemove System.Text.Json, and replace with new package System.Text.Json 10.0.15",
+            "label": "System.Text.Json 11.0.0-rc.3.26522.148",
+            "properties": {
+              "PackageId": "System.Text.Json",
+              "PackageVersion": "11.0.0-rc.3.26522.148",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "41931073-90cb-4438-a745-8dc004378a6d",
+          "ruleId": "NuGet.0003",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+              "protected": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "protectedSnippet": "System.Text.RegularExpressions, 4.3.1\n\nRecommendation:\n\nPackage functionality included with new framework reference",
+            "label": "System.Text.RegularExpressions 4.3.1",
+            "properties": {
+              "PackageId": "System.Text.RegularExpressions",
+              "PackageVersion": "4.3.1",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c04e68da-a276-4d22-abc2-f3a02c6d6d45",
+          "ruleId": "NuGet.0004",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+              "protected": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+            "protectedSnippet": "MessagePack, 2.5.187\n\nRecommendation:\n\nMessagePack, 3.1.12",
+            "label": "MessagePack 2.5.187",
+            "properties": {
+              "PackageId": "MessagePack",
+              "PackageVersion": "2.5.187",
+              "PackageNewVersion": "3.1.12",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "a4b4b1b6-35dc-46e4-9f8c-8090a708b1ab",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+              "protected": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+            "protectedSnippet": "Microsoft.Data.SqlClient, 2.1.7\n\nRecommendation:\n\nThis version is out of support.\nRemove Microsoft.Data.SqlClient, and replace with new package Microsoft.Data.SqlClient, 8.0.0",
+            "label": "Microsoft.Data.SqlClient 2.1.7",
+            "properties": {
+              "PackageId": "Microsoft.Data.SqlClient",
+              "PackageVersion": "2.1.7",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8a5b4546-0fa2-4adb-ba42-05af33d25736",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+              "protected": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+            "protectedSnippet": "Microsoft.IdentityModel.JsonWebTokens, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove Microsoft.IdentityModel.JsonWebTokens, and replace with new package Microsoft.IdentityModel.JsonWebTokens, 8.25.0",
+            "label": "Microsoft.IdentityModel.JsonWebTokens 6.34.0",
+            "properties": {
+              "PackageId": "Microsoft.IdentityModel.JsonWebTokens",
+              "PackageVersion": "6.34.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c9ff88e6-db33-4990-bdc7-580fb6883fb4",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+              "protected": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+            "protectedSnippet": "System.IdentityModel.Tokens.Jwt, 6.34.0\n\nRecommendation:\n\nMove to latest https://aka.ms/IdentityModel/LTS\nRemove System.IdentityModel.Tokens.Jwt, and replace with new package System.IdentityModel.Tokens.Jwt, 8.25.0",
+            "label": "System.IdentityModel.Tokens.Jwt 6.34.0",
+            "properties": {
+              "PackageId": "System.IdentityModel.Tokens.Jwt",
+              "PackageVersion": "6.34.0",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "ff979759-41d9-4dc2-a9e0-a74714d3012f",
+          "ruleId": "Project.0002",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net6.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net6.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Clinique2000_Services.csproj",
+            "snippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net6.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "94b084e6-9644-4603-88f1-6fa438b5921a",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.Google, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.Google, 8.0.6",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "await httpContext.ChallengeAsync(GoogleDefaults.AuthenticationScheme,\r\n                    new AuthenticationProperties\r\n                    {\r\n                        RedirectUri = httpContext.Request.PathBase \u002B \u0022Patients/Home/GoogleReponse\u0022\r\n                    });",
+              "protected": "T:Microsoft.AspNetCore.Authentication.Google.GoogleDefaults"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Services\\AuthenGoogleService.cs",
+            "snippet": "await httpContext.ChallengeAsync(GoogleDefaults.AuthenticationScheme,\r\n                    new AuthenticationProperties\r\n                    {\r\n                        RedirectUri = httpContext.Request.PathBase \u002B \u0022Patients/Home/GoogleReponse\u0022\r\n                    });",
+            "protectedSnippet": "T:Microsoft.AspNetCore.Authentication.Google.GoogleDefaults",
+            "label": "T:Microsoft.AspNetCore.Authentication.Google.GoogleDefaults",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6079"
+            },
+            "line": 34,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "6796b731-2b03-46fa-83fa-3b10584c391e",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.Google, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.Google, 8.0.6",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "await httpContext.ChallengeAsync(GoogleDefaults.AuthenticationScheme,\r\n                    new AuthenticationProperties\r\n                    {\r\n                        RedirectUri = httpContext.Request.PathBase \u002B \u0022Patients/Home/GoogleReponse\u0022\r\n                    });",
+              "protected": "F:Microsoft.AspNetCore.Authentication.Google.GoogleDefaults.AuthenticationScheme"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Services\\AuthenGoogleService.cs",
+            "snippet": "await httpContext.ChallengeAsync(GoogleDefaults.AuthenticationScheme,\r\n                    new AuthenticationProperties\r\n                    {\r\n                        RedirectUri = httpContext.Request.PathBase \u002B \u0022Patients/Home/GoogleReponse\u0022\r\n                    });",
+            "protectedSnippet": "F:Microsoft.AspNetCore.Authentication.Google.GoogleDefaults.AuthenticationScheme",
+            "label": "F:Microsoft.AspNetCore.Authentication.Google.GoogleDefaults.AuthenticationScheme",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "6079"
+            },
+            "line": 34,
+            "column": 16
+          }
+        },
+        {
+          "incidentId": "caa63d72-022b-49f4-a00f-ca35e16b21ca",
+          "ruleId": "Api.0002",
+          "description": "RNGCryptoServiceProvider is obsolete. To generate a random number, use one of the RandomNumberGenerator static methods instead. ",
+          "projectPath": "Clinique2000_Services\\Clinique2000_Services.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "using (var randomNumberGenerator = new RNGCryptoServiceProvider())\r\n            {\r\n                var apiKeyBytes = new byte[32]; // 256 bits\r\n                randomNumberGenerator.GetBytes(apiKeyBytes);\r\n                return Convert.ToBase64String(apiKeyBytes);\r\n            }",
+              "protected": "T:System.Security.Cryptography.RNGCryptoServiceProvider"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Services\\Services\\APIKeyService.cs",
+            "snippet": "using (var randomNumberGenerator = new RNGCryptoServiceProvider())\r\n            {\r\n                var apiKeyBytes = new byte[32]; // 256 bits\r\n                randomNumberGenerator.GetBytes(apiKeyBytes);\r\n                return Convert.ToBase64String(apiKeyBytes);\r\n            }",
+            "protectedSnippet": "T:System.Security.Cryptography.RNGCryptoServiceProvider",
+            "label": "T:System.Security.Cryptography.RNGCryptoServiceProvider",
+            "properties": {
+              "CharCount": "2571"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://aka.ms/dotnet-warnings/SYSLIB0023",
+                "isCustom": false
+              }
+            ],
+            "line": 61,
+            "column": 12
+          }
+        }
+      ],
+      "features": [
+        {
+          "featureId": "CryptographyLegacy",
+          "incidents": [
+            "caa63d72-022b-49f4-a00f-ca35e16b21ca"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Clinique2000_TestsUnitaires\\Clinique2000_TestsUnitaires.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 2,
+      "properties": {
+        "appName": "Clinique2000_TestsUnitaires",
+        "projectKind": "DotNetCoreApp",
+        "frameworks": [
+          "net6.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": true,
+        "numberOfFiles": 21,
+        "numberOfCodeFiles": 19,
+        "linesTotal": 7231,
+        "linesOfCode": 5568,
+        "totalApiScanned": 6624,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "b492d807-8e68-404a-9032-99266aff27aa",
+          "ruleId": "NuGet.0005",
+          "projectPath": "Clinique2000_TestsUnitaires\\Clinique2000_TestsUnitaires.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "xunit, 2.4.2\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+              "protected": "xunit, 2.4.2\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3"
+            },
+            "kind": "File",
+            "path": "Clinique2000_TestsUnitaires\\Clinique2000_TestsUnitaires.csproj",
+            "snippet": "xunit, 2.4.2\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+            "protectedSnippet": "xunit, 2.4.2\n\nRecommendation:\n\nThis package will only be updated for security issues. All future feature work has moved onto v3.\n\nGuide for migrating from xUnit.net v2 to v3: https://xunit.net/docs/getting-started/v3/migration\nRemove xunit, and replace with new package xunit, 2.9.3",
+            "label": "xunit 2.4.2",
+            "properties": {
+              "PackageId": "xunit",
+              "PackageVersion": "2.4.2",
+              "PackageNewVersion": null,
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "51899132-9976-4b70-9ff8-c35bdd21a74a",
+          "ruleId": "Project.0002",
+          "projectPath": "Clinique2000_TestsUnitaires\\Clinique2000_TestsUnitaires.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net6.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net6.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_TestsUnitaires\\Clinique2000_TestsUnitaires.csproj",
+            "snippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net6.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    },
+    {
+      "path": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+      "startingProject": true,
+      "issues": 2,
+      "storyPoints": 3,
+      "properties": {
+        "appName": "Clinique2000_Utility",
+        "projectKind": "ClassLibrary",
+        "frameworks": [
+          "net6.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 9,
+        "numberOfCodeFiles": 9,
+        "linesTotal": 254,
+        "linesOfCode": 254,
+        "totalApiScanned": 104,
+        "minLinesOfCodeToChange": 0,
+        "maxLinesOfCodeToChange": 0
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "65a2e56c-24b4-451e-9256-e11ecfd870e1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+              "protected": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.Google, 6.0.25\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.Google, and replace with new package Microsoft.AspNetCore.Authentication.Google 10.0.15",
+            "label": "Microsoft.AspNetCore.Authentication.Google 6.0.25",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.Google",
+              "PackageVersion": "6.0.25",
+              "PackageNewVersion": "10.0.15",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "aa45250e-0542-4842-b36a-a19b27ad59b0",
+          "ruleId": "NuGet.0002",
+          "projectPath": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+              "protected": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+            "snippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "protectedSnippet": "Newtonsoft.Json, 13.0.3\n\nRecommendation:\n\nRemove Newtonsoft.Json, and replace with new package Newtonsoft.Json 13.0.4",
+            "label": "Newtonsoft.Json 13.0.3",
+            "properties": {
+              "PackageId": "Newtonsoft.Json",
+              "PackageVersion": "13.0.3",
+              "PackageNewVersion": "13.0.4",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8d42b9f6-68e0-4827-a5ee-7fe4fbc77a49",
+          "ruleId": "Project.0002",
+          "projectPath": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net6.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net6.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "Clinique2000_Utility\\Clinique2000_Utility.csproj",
+            "snippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net6.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net6.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
+      "label": "NuGet package upgrade is recommended",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0003": {
+      "id": "NuGet.0003",
+      "isFeature": false,
+      "description": "NuGet package functionality is included with framework reference.\n\nPackage needs to be removed.",
+      "label": "NuGet package functionality is included with framework reference",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262609",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0004": {
+      "id": "NuGet.0004",
+      "isFeature": false,
+      "description": "NuGet package contains security vulnerabilities.\n\nPackage needs to be upgraded to a newer version that addresses known security vulnerabilities.",
+      "label": "NuGet package contains security vulnerability",
+      "severity": "Optional",
+      "effort": 1
+    },
+    "NuGet.0005": {
+      "id": "NuGet.0005",
+      "isFeature": false,
+      "description": "NuGet package is deprecated.\n\nGo to its documentation and if there is a guidance for replacement of functionality provided by this package.",
+      "label": "NuGet package is deprecated",
+      "severity": "Optional",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262531",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "API is source incompatible for selected .NET version: requires code changes to compile successfully when targeting a new version, such as removing obsolete APIs or changing method signatures.",
+      "label": "Source incompatible for selected .NET version",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "NuGet.0001": {
+      "id": "NuGet.0001",
+      "isFeature": false,
+      "description": "NuGet package is incompatible with selected target framework.\n\nPackage needs to be upgraded to a version supporting selected project target framework. If there no new package versions supporting new target framework, different package needs to be used and all code needs to be upgraded to new API.",
+      "label": "NuGet package is incompatible",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262529",
+          "isCustom": false
+        }
+      ]
+    },
+    "CryptographyLegacy": {
+      "id": "CryptographyLegacy",
+      "isFeature": false,
+      "description": "Obsolete or insecure cryptographic algorithms that have been deprecated for security reasons. These algorithms are no longer considered secure by modern standards. Migrate to modern cryptographic APIs using secure algorithms.",
+      "label": "Legacy Cryptography",
+      "severity": "Mandatory",
+      "effort": 2,
+      "links": [
+        {
+          "title": "Cryptography in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2341612",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
+      "label": "Behavioral change in selected .NET version",
+      "severity": "Potential",
+      "effort": 1
+    }
+  }
+}

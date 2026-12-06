@@ -17,55 +17,44 @@
 
 
                 <section>
-                    <div class="divider d-flex align-items-center my-4">
-                        <p class="text-center fw-bold mx-3 mb-0 text-muted"><img class="google" src="/images/google-pngrepo-com.png" /></p>
-                    </div>
-                    <h3>Pour continuer, vous devez vous connecter ! </h3>
-                    <br />
-                    <p class="p1 text-center">
-                        Pour simplifier et faciliter votre expérience, nous vous offrons la possibilité de vous connecter rapidement en utilisant votre compte Google.
-                        <button type="button" class="btn btnRound"
-                                data-bs-toggle="popover" data-bs-placement="right"
-                                data-bs-custom-class="custom-popover"
-                                data-bs-title="Informations complémentaires"
-                                data-bs-trigger="focus"
-                                data-bs-content="Cela vous permet de vous connecter en un seul clic, sans avoir à mémoriser un nouveau nom d'utilisateur et mot de passe.
-                        Il vous suffit de cliquer sur le bouton 'Se connecter avec Google' ci-dessous et vous serez instantanément connecté à votre compte.">
-                            <i class="fa-solid fa-circle-info" style="color: #3db38f;"></i>
-                        </button>
-                        <br />
-                        Profitez d'une connexion rapide et sécurisée avec cette option pratique!
-                    </p>
+                    @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                    {
+                        <div class="divider d-flex align-items-center my-4">
+                            <p class="text-center fw-bold mx-3 mb-0 text-muted">
+                                <img class="google" src="/images/google-pngrepo-com.png" alt="Google" />
+                            </p>
+                        </div>
+                        <h3>Pour continuer, vous devez vous connecter !</h3>
+                        <p class="p1 text-center">
+                            Vous pouvez vous connecter rapidement avec un fournisseur externe configuré.
+                        </p>
+                    }
+                    else
+                    {
+                        <h3>Connectez-vous avec votre compte local</h3>
+                        <p class="p1 text-center">
+                            La connexion Google n'est pas configurée pour le moment. Utilisez le bouton
+                            « Se connecter autrement » pour saisir votre courriel et votre mot de passe.
+                        </p>
+                    }
                     <hr />
-                    @{
-                        if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                        {
+                    @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+                    {
+                        <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl"
+                              method="post" class="form-horizontal">
                             <div>
-                                <p class="p1">
-                                    There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715" class="stats-color">
-                                        article
-                                        about setting up this ASP.NET application to support logging in via external services
-                                    </a>.
+                                <p class="text-center">
+                                    @foreach (var provider in Model.ExternalLogins!)
+                                    {
+                                        <button class="button-red-action" name="provider" value="@provider.Name"
+                                                title="Connectez-vous avec @provider.DisplayName" type="submit">
+                                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                                            Se connecter avec @provider.DisplayName
+                                        </button>
+                                    }
                                 </p>
                             </div>
-                        }
-                        else
-                        {
-                            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                                <div>
-                                    <p class="text-center">
-                                        @foreach (var provider in Model.ExternalLogins!)
-                                        {
-                                        //<button type="submit" class="btn btn-create" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">Se connecter avec Google</button>
-                                            <button class="button-red-action" name="provider" value="@provider.Name" title="Connectez-vous en utilisant votre @provider.DisplayName account"
-                                                    type="submit">
-                                                <i class="fab fa-google me-2"></i> Se connecter avec Google
-                                            </button>
-                                        }
-                                    </p>
-                                </div>
-                            </form>
-                        }
+                        </form>
                     }
                 </section>
                 <section class="text-center">

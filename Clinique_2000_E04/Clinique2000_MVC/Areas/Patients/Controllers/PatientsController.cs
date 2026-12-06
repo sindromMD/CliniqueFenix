@@ -64,7 +64,7 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
         }
 
         // GET: PatientsController/Create
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(string? returnUrl = null)
         {
                 //string courrielUserAuth = User.FindFirstValue(ClaimTypes.Email);
                 //var user = await _userManager.FindByEmailAsync(courrielUserAuth);
@@ -73,6 +73,7 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
 
                 if (!estPatient)
                 {
+                    ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
                     var patientModel = new Patient
                     {
                         UserId = user.Id,
@@ -92,7 +93,9 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
         // POST: Patients/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("UserId,NAM,CodePostal,DateDeNaissance,Age,PatientId,Nom,Prenom,Genre,Courriel,preferenceNotification,NumTelephone")] Patient patient)
+        public async Task<IActionResult> Create(
+            [Bind("UserId,NAM,CodePostal,DateDeNaissance,Age,PatientId,Nom,Prenom,Genre,Courriel,preferenceNotification,NumTelephone")] Patient patient,
+            string? returnUrl = null)
         {
             try
             {
@@ -104,10 +107,16 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
 
                     TempData[AppConstants.Success] = $"Vous avez créé avec succès le dossier du patient.";
 
+                    if (Url.IsLocalUrl(returnUrl))
+                    {
+                        return LocalRedirect(returnUrl);
+                    }
+
                     return RedirectToAction("IndexCliniquesAProximite", "Cliniques", new { area = "Cliniques" });
                 }
 
                 TempData[AppConstants.Error] = $"Les champs obligatoires n'ont pas été remplis correctement";
+                ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
 
                 return View(patient);
         }
@@ -115,6 +124,7 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
             {
                 ModelState.AddModelError("Erreur", ex.Message);
                 TempData[AppConstants.Error] = $"Erreur : {ex.Message}";
+                ViewData["ReturnUrl"] = Url.IsLocalUrl(returnUrl) ? returnUrl : null;
                 return View(patient);
     }
 }

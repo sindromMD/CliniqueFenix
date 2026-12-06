@@ -23,7 +23,8 @@ namespace Clinique2000_Services.IServices
         Task<Clinique> EnregistrerCliniqueAsync(CliniqueAdresseVM viewModel);
         Task EditerCliniqueAsync(CliniqueAdresseVM viewModel);
         Task<IList<ListeAttente>> GetListeAttentePourPatientAsync(int clinicId, bool? isOuvert);
-        Task<IEnumerable<CliniqueDistanceVM>> ObtenirLes5CliniquesLesPlusProches();
+        Task<IReadOnlyList<CliniqueProximiteVM>> ObtenirCliniquesProchesParCodePostalAsync(string codePostal, int max);
+        Task<IReadOnlyList<CliniqueProximiteVM>> ObtenirLes5CliniquesLesPlusProches();
         Task<bool> UserEstAdminClinique(IdentityUser user);
         Task<Clinique> ObtenirCliniqueParCreteurId(string? createurId);
         Task<IEnumerable<Clinique>> ObtenirListeCliniquesParCreateurId(string? createurId);

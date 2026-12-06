@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
@@ -20,6 +20,7 @@
     <Compile Include="ViewModels\ApprobationVM.cs" />
     <Compile Include="ViewModels\CliniqueAdresseVM.cs" />
     <Compile Include="ViewModels\CliniqueDistanceVM.cs" />
+    <Compile Include="ViewModels\CliniqueProximiteVM.cs" />
     <Compile Include="ViewModels\CreneauDisponibleVM.cs" />
     <Compile Include="ViewModels\EmployesCliniqueVM.cs" />
     <Compile Include="ViewModels\EmailVM.cs" />
@@ -29,9 +30,12 @@
 
   <ItemGroup>
     <PackageReference Include="Google.Apis.Oauth2.v2" Version="1.64.0.1869" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="6.0.25" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.1.34" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.15" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
   <ItemGroup>

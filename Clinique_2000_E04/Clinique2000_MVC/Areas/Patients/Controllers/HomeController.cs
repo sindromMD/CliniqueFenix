@@ -21,9 +21,9 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
             _services = service;
         }
 
-        public async Task Login()
+        public IActionResult Login()
         {
-            await _services.authenGoogle.LoginAsync();
+            return RedirectToPage("/Account/Login", new { area = "Identity" });
         }
 
         //public async Task<IActionResult> GoogleReponse()
@@ -45,7 +45,7 @@ namespace Clinique2000_MVC.Areas.Patients.Controllers
 
         public IActionResult Privacy()
         {
-            return View();
+            return RedirectToRoute("Privacy");
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

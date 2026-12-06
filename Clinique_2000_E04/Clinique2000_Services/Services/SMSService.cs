@@ -1,4 +1,4 @@
-﻿using Clinique2000_DataAccess.Data;
+using Clinique2000_DataAccess.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +15,7 @@ using Clinique2000_Core.ViewModels;
 using Clinique2000_Services.IServices;
 using Newtonsoft.Json.Linq;
 using Humanizer;
+using Microsoft.Extensions.Configuration;
 
 
 namespace Clinique2000_Services.Services
@@ -23,27 +24,36 @@ namespace Clinique2000_Services.Services
     {
 
         private readonly CliniqueDbContext _dbcontext;
-        private SMSApi smsApi;
-        private IPatientService _patientService;
+        private readonly IConfiguration _configuration;
+        private readonly IPatientService _patientService;
 
 
-        public SMSService(CliniqueDbContext dbcontext, IPatientService patientService)
+        public SMSService(
+            CliniqueDbContext dbcontext,
+            IPatientService patientService,
+            IConfiguration configuration)
         {
 
             _dbcontext = dbcontext;
             _patientService=patientService;
+            _configuration = configuration;
 
+        }
 
-
-            Configuration configuration = new Configuration()
+        private SMSApi CreateSmsApi()
+        {
+            var username = _configuration["ClickSend:Username"];
+            var password = _configuration["ClickSend:Password"];
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                //Username = "jordan.couturelafranchise@hotmail.com",
-                //Password = "24B69660-2B02-4EE8-C1C1-B20BCAA889AA"
-                Username = "dfd",
-                Password = "sadsf"
-            };
-            smsApi = new SMSApi(configuration);
-         
+                throw new InvalidOperationException("ClickSend credentials are not configured.");
+            }
+
+            return new SMSApi(new Configuration
+            {
+                Username = username,
+                Password = password
+            });
         }
 
         public void SendSMS(string phoneNumber)
@@ -56,7 +66,7 @@ namespace Clinique2000_Services.Services
           };
 
             var smsCollection = new SmsMessageCollection(listOfSms);
-            smsApi.SmsSendPost(smsCollection);
+            CreateSmsApi().SmsSendPost(smsCollection);
         }
 
 
@@ -76,7 +86,7 @@ namespace Clinique2000_Services.Services
           };
 
             var smsCollection = new SmsMessageCollection(listOfSms);
-             smsApi.SmsSendPostAsync(smsCollection);
+             CreateSmsApi().SmsSendPostAsync(smsCollection);
 
         }
 
@@ -97,7 +107,7 @@ namespace Clinique2000_Services.Services
         };
 
             var smsCollection = new SmsMessageCollection(listOfSms);
-            smsApi.SmsSendPostAsync(smsCollection);
+            CreateSmsApi().SmsSendPostAsync(smsCollection);
         }
 
 
@@ -116,7 +126,7 @@ namespace Clinique2000_Services.Services
             };
 
             var smsCollection = new SmsMessageCollection(listOfSms);
-            smsApi.SmsSendPostAsync(smsCollection);
+            CreateSmsApi().SmsSendPostAsync(smsCollection);
 
         }
 

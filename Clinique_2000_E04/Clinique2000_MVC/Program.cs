@@ -35,11 +35,16 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<CliniqueDbContext>();
 
-builder.Services.AddAuthentication().AddGoogle(googleOptions =>
+var googleClientId = builder.Configuration["GoogleKeys:ClientId"];
+var googleClientSecret = builder.Configuration["GoogleKeys:ClientSecret"];
+if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
 {
-    googleOptions.ClientId = builder.Configuration.GetSection("GoogleKeys:ClientId").Value;
-    googleOptions.ClientSecret = builder.Configuration.GetSection("GoogleKeys:ClientSecret").Value;
-});
+    builder.Services.AddAuthentication().AddGoogle(googleOptions =>
+    {
+        googleOptions.ClientId = googleClientId;
+        googleOptions.ClientSecret = googleClientSecret;
+    });
+}
 builder.Services.AddQuartzServices();
 builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
@@ -126,6 +131,11 @@ builder.Services.AddScoped<IBackupService, BackupService>();
 builder.Services.AddSignalR();
 
 var app = builder.Build();
+
+if (string.IsNullOrWhiteSpace(googleClientId) || string.IsNullOrWhiteSpace(googleClientSecret))
+{
+    app.Logger.LogWarning("Google sign-in is disabled because its server-side credentials are not configured.");
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

@@ -4,7 +4,6 @@ using Clinique2000_Services.Services;
 using Clinique2000_Utility.Constants;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualStudio.Debugger.Contracts.HotReload;
 using static Clinique2000_Services.Services.PatientService;
 
 namespace Clinique2000_MVC.Areas.Patients.Controllers

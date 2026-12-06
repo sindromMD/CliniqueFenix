@@ -1,0 +1,60 @@
+@using Clinique2000_Core.ViewModels
+@model IReadOnlyList<CliniqueProximiteVM>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p class="nearby-empty" role="status">Aucune clinique ouverte aujourd'hui près de chez vous.</p>
+}
+else
+{
+    <ul class="nearby-results">
+        @foreach (var clinique in Model)
+        {
+            var etat = clinique.Etat switch
+            {
+                EtatCliniqueProximite.PlacesDisponibles => $"{clinique.PlacesLibres} place{(clinique.PlacesLibres == 1 ? "" : "s")}",
+                EtatCliniqueProximite.Complete => "Complète",
+                _ => $"Ouvre à {clinique.HeureOuverture.ToString(@"hh\:mm")}"
+            };
+            var classeEtat = clinique.Etat switch
+            {
+                EtatCliniqueProximite.PlacesDisponibles => "nearby-status--available",
+                EtatCliniqueProximite.Complete => "nearby-status--full",
+                _ => "nearby-status--soon"
+            };
+
+            <li class="nearby-result">
+                <div class="nearby-result__details">
+                    <strong>@clinique.Nom</strong>
+                    <span>@clinique.Ville · @clinique.DateEffectivite.ToString("dd/MM/yy") · @clinique.HeureOuverture.ToString(@"hh\:mm") – @clinique.HeureFermeture.ToString(@"hh\:mm")</span>
+                </div>
+                <span class="nearby-status @classeEtat">@etat</span>
+                @if (clinique.Etat == EtatCliniqueProximite.Complete)
+                {
+                    <button class="btn button-grey-action button-size-xs nearby-result__button"
+                            type="button" disabled aria-disabled="true">
+                        Liste complète
+                    </button>
+                }
+                else if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn @(clinique.Etat == EtatCliniqueProximite.PlacesDisponibles ? "button-green-action" : "button-darkblue-action") button-size-xs nearby-result__button"
+                       asp-area="" asp-controller="Home" asp-action="OuvrirListe" asp-route-id="@clinique.ListeAttenteID">
+                        Voir @(clinique.Etat == EtatCliniqueProximite.PlacesDisponibles ? "la liste" : "les détails")
+                    </a>
+                }
+                else
+                {
+                    var returnUrl = Url.Action(
+                        "DetailsOrdonnes",
+                        "ListeAttente",
+                        new { area = "Cliniques", id = clinique.ListeAttenteID });
+                    <a class="btn button-blue-action button-size-xs nearby-result__button"
+                       asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl">
+                        Se connecter pour voir
+                    </a>
+                }
+            </li>
+        }
+    </ul>
+}
