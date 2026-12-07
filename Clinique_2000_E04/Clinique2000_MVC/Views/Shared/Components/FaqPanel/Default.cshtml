@@ -1,0 +1,117 @@
+@model Clinique2000_Core.ViewModels.FaqPanelVM
+<div id="faq-root" class="faq" data-feedback-url="@Model.FeedbackUrl">
+    @Html.AntiForgeryToken()
+
+    <button type="button" id="faq-launcher" class="faq-launcher" aria-expanded="false" aria-controls="faq-panel">
+        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+        <span>Aide</span>
+    </button>
+
+    <section id="faq-panel" class="faq-panel" role="dialog" aria-labelledby="faq-title" hidden>
+        <header class="faq-header">
+            <div>
+                <h2 id="faq-title">Centre d'aide</h2>
+                <p>Réponses rapides sur vos rendez-vous</p>
+            </div>
+            <button type="button" id="faq-close" class="faq-icon-btn" aria-label="Fermer l'aide">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </header>
+
+        @* ===== Accueil : recherche + catégories + liste ===== *@
+        <div class="faq-body" data-faq-home>
+            <label for="faq-search" class="faq-label">Rechercher une question</label>
+            <div class="faq-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="faq-search" type="search" autocomplete="off" placeholder="Ex. annuler, code postal…" />
+            </div>
+
+            <div class="faq-cats" role="group" aria-label="Catégories">
+                <button type="button" class="faq-cat is-on" data-faq-cat="tous" aria-pressed="true">Toutes</button>
+                @foreach (var c in Model.Categories)
+                {
+                    <button type="button" class="faq-cat" data-faq-cat="@c.Id" aria-pressed="false">@c.Libelle</button>
+                }
+            </div>
+
+            <p id="faq-count" class="faq-h" role="status" aria-live="polite">Questions fréquentes</p>
+
+            <div class="faq-list">
+                @foreach (var item in Model.Items)
+                {
+                    <button type="button" class="faq-row" data-faq-open="@item.Id" data-faq-cat-of="@item.Categorie" data-faq-search="@item.Recherche">
+                        <span>@item.Question</span>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                }
+            </div>
+
+            <div id="faq-noresult" class="faq-noresult" hidden>
+                <strong>Aucun résultat</strong>
+                <p>Essayez un autre mot, ou écrivez-nous : <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a></p>
+            </div>
+        </div>
+
+        @* ===== Une réponse par question, rendue côté serveur (aucun innerHTML côté client) ===== *@
+        @foreach (var item in Model.Items)
+        {
+            <div class="faq-body" data-faq-answer="@item.Id" hidden>
+                <button type="button" class="faq-back" data-faq-back>
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Toutes les questions
+                </button>
+
+                <h3 class="faq-q" tabindex="-1">@item.Question</h3>
+
+                <ol class="faq-steps">
+                    @for (int i = 0; i < item.Etapes.Count; i++)
+                    {
+                        <li><span class="faq-step-n" aria-hidden="true">@(i + 1)</span><span>@item.Etapes[i]</span></li>
+                    }
+                </ol>
+
+                @if (!string.IsNullOrWhiteSpace(item.Note))
+                {
+                    <p class="faq-note">@item.Note</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(item.NoteVisiteur))
+                {
+                    <p class="faq-note faq-note-warn">@item.NoteVisiteur</p>
+                }
+
+                @if (item.ActionUrl != null && !string.IsNullOrWhiteSpace(item.ActionLabel))
+                {
+                    <a class="faq-go" href="@item.ActionUrl">@item.ActionLabel <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                }
+
+                <div class="faq-vote" data-faq-vote-box data-faq-id="@item.Id">
+                    <p class="faq-vote-q">Cette réponse vous a-t-elle aidé ?</p>
+                    <div class="faq-vote-btns">
+                        <button type="button" class="faq-vote-btn" data-faq-vote="oui">Oui</button>
+                        <button type="button" class="faq-vote-btn" data-faq-vote="non">Non</button>
+                    </div>
+                    <p class="faq-vote-done" data-faq-vote-oui role="status" hidden>Merci pour votre retour !</p>
+                    <p class="faq-vote-done" data-faq-vote-non role="status" hidden>
+                        Désolé. Écrivez-nous à <a href="mailto:@Model.ContactEmail">@Model.ContactEmail</a> et nous vous répondrons.
+                    </p>
+                </div>
+
+                @if (item.Liees.Any())
+                {
+                    <p class="faq-h">Questions liées</p>
+                    <div class="faq-list">
+                        @foreach (var rel in item.Liees)
+                        {
+                            <button type="button" class="faq-row" data-faq-open="@rel.Id">
+                                <span>@rel.Question</span>
+                                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        }
+
+        <footer class="faq-footer">Urgence médicale ? Composez le 911.</footer>
+    </section>
+</div>
+

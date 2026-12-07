@@ -82,6 +82,8 @@
     }
 </main>
 
+@if (cliniques.Count > 0)
+{
 <script>
     const mapData = @Html.Raw(JsonSerializer.Serialize(new
     {
@@ -175,3 +177,4 @@
             'Les localisations ne sont pas disponibles.';
     }
 </script>
+}

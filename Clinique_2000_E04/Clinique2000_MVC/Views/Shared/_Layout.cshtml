@@ -191,10 +191,11 @@
     <script  src="~/js/main.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-
+    @await Component.InvokeAsync("FaqPanel")
+    <script src="~/js/faq.js" asp-append-version="true" defer></script>
 </body>
 
-<div id="chatbox-container" class="animate__animated animate__fadeInBottomLeft">
+@* <div id="chatbox-container" class="animate__animated animate__fadeInBottomLeft">
     <div id="chatbox-toggle" onclick="toggleChat()">
         <div class="chat-icon">
             <i class="fas fa-comment-dots"></i> <!-- FontAwesome Chat Icon -->
@@ -215,11 +216,11 @@
             <button onclick="postQuestion(4)">En tant que patient, comment puis-je modifier mes informations ?</button>
         </div>
     </div>
-</div>
+</div> *@
 
 </html>
 
-<script>
+@* <script>
 
     function toggleChat() {
         var chatbox = document.getElementById("chatbox");
@@ -276,3 +277,4 @@
     }
     
 </script>
+ *@
