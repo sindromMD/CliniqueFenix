@@ -26,6 +26,7 @@
     <Compile Include="ViewModels\EmailVM.cs" />
     <Compile Include="ViewModels\ListeAttenteVM.cs" />
     <Compile Include="ViewModels\ListeAttenteDashboardVM.cs" />
+    <Compile Include="ViewModels\FaqPanelVM.cs" />
   </ItemGroup>
 
   <ItemGroup>

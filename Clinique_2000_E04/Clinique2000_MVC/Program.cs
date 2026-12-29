@@ -127,6 +127,9 @@ builder.Services.AddScoped<IApiKeyAuthenticationService, ApiKeyAuthenticationSer
 builder.Services.AddScoped<IBackupService, BackupService>();
 
 #endregion
+// FAQ : fichier JSON chargé UNE fois ; s'il est invalide, l'application refuse de démarrer.
+var faqService = FaqService.FromFile(Path.Combine(builder.Environment.ContentRootPath, "App_Data", "Faq.json"));
+builder.Services.AddSingleton<IFaqService>(faqService);
 
 builder.Services.AddSignalR();
 

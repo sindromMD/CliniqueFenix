@@ -1,0 +1,100 @@
+{
+  "categories": [
+    { "id": "rdv", "libelle": "Rendez-vous" },
+    { "id": "compte", "libelle": "Mon compte" },
+    { "id": "cliniques", "libelle": "Cliniques" }
+  ],
+  "entries": [
+    {
+      "id": "creer-dossier",
+      "categorie": "compte",
+      "question": "Dois-je créer un dossier patient pour réserver ?",
+      "etapes": [
+        "Ouvrez le menu « Patient ».",
+        "Choisissez « Créer le dossier ».",
+        "Remplissez le formulaire, dont votre code postal : il sert à trouver les cliniques près de chez vous."
+      ],
+      "note": "Le dossier patient est nécessaire pour réserver une place.",
+      "noteVisiteur": "Connectez-vous d'abord avec Google, puis créez votre dossier patient.",
+      "actionKey": "creer-dossier",
+      "actionLabel": "Créer mon dossier"
+    },
+    {
+      "id": "reserver",
+      "categorie": "rdv",
+      "question": "Comment réserver une place dans une clinique ?",
+      "etapes": [
+        "Ouvrez « Clinique », puis « Cliniques à proximité ».",
+        "Choisissez une clinique qui a des places libres.",
+        "Cliquez sur « Voir la liste d'attente ».",
+        "Sélectionnez un créneau, puis « Réserver »."
+      ],
+      "note": "Un seul rendez-vous actif à la fois.",
+      "noteVisiteur": "Connectez-vous avec Google et créez votre dossier patient pour pouvoir réserver.",
+      "actionKey": "cliniques-proximite",
+      "actionLabel": "Voir les cliniques à proximité"
+    },
+    {
+      "id": "annuler",
+      "categorie": "rdv",
+      "question": "Comment annuler mon rendez-vous ?",
+      "profils": [ "Patient", "Personnel" ],
+      "etapes": [
+        "Ouvrez « Patient », puis « Mon profil » (ou la liste d'attente de votre clinique).",
+        "Cliquez sur « Annuler » à côté de votre rendez-vous.",
+        "Confirmez l'annulation."
+      ],
+      "note": "Vous pouvez annuler jusqu'à l'heure du rendez-vous. Sans présentation, il est annulé automatiquement à la fermeture de la clinique.",
+      "actionKey": "mon-profil",
+      "actionLabel": "Ouvrir mon profil"
+    },
+    {
+      "id": "modifier-infos",
+      "categorie": "compte",
+      "question": "Comment modifier mes informations ?",
+      "profils": [ "Patient", "Personnel" ],
+      "etapes": [
+        "Ouvrez « Patient », puis « Mon profil ».",
+        "Cliquez sur le bouton « Modifier ».",
+        "Changez les champs voulus, puis cliquez sur « Enregistrer »."
+      ],
+      "note": "Gardez votre code postal à jour : il détermine les cliniques proposées.",
+      "actionKey": "mon-profil",
+      "actionLabel": "Modifier mon profil"
+    },
+    {
+      "id": "aucune-clinique",
+      "categorie": "cliniques",
+      "question": "Pourquoi ne vois-je aucune clinique près de chez moi ?",
+      "etapes": [
+        "Vérifiez que votre code postal est enregistré dans votre profil.",
+        "Utilisez un code postal du Québec : la recherche ne couvre que le Québec.",
+        "Une clinique n'apparaît que si elle a une liste d'attente ouverte aux réservations aujourd'hui."
+      ],
+      "actionKey": "cliniques-proximite",
+      "actionLabel": "Voir les cliniques à proximité"
+    },
+    {
+      "id": "statuts-liste",
+      "categorie": "cliniques",
+      "actif": false,
+      "question": "Que signifient « Complète » et « Ouvre bientôt » ?",
+      "etapes": [
+        "« Complète » : toutes les places du jour sont réservées.",
+        "« Ouvre bientôt » : la clinique n'a pas encore ouvert ses réservations."
+      ],
+      "note": "Dans les deux cas, vous pouvez voir les détails, mais pas réserver tout de suite. (Mettre actif à true quand la page « Cliniques à proximité » redessinée est livrée.)",
+      "actionKey": "cliniques-proximite",
+      "actionLabel": "Voir les cliniques à proximité"
+    },
+    {
+      "id": "confidentialite",
+      "categorie": "compte",
+      "question": "Les autres patients voient-ils mes informations ?",
+      "etapes": [
+        "Non. Dans la liste d'attente, les noms des autres patients et celui du médecin ne sont pas affichés.",
+        "Vous voyez seulement les créneaux disponibles et votre propre rendez-vous."
+      ]
+    }
+  ]
+}
